@@ -55,8 +55,8 @@
 **[2026-12-10] - Mise en ligne Vercel en échec depuis début septembre 2026**
 - **Symptôme** : Après la fusion de la PR 1, le déploiement de production échoue. Les quatre précédents aussi. La dernière mise en ligne réussie date d'environ le 10 août 2026 : le site en ligne est resté sur cette version.
 - **Cause** : L'article automatique `content/blog/spi-cpi-evm-guide.mdx` a un bloc `<Callout>` mal formé (balises collées au texte). La construction s'arrête sur cette page. L'aperçu de la branche passait parce qu'elle ne contenait pas cet article.
-- **Résolution** : Balises remises sur leurs propres lignes, branche `fix/blog-mdx-callout`. `next build` passe en local (46 pages). Attend l'accord d'Abdallah pour commiter, pousser et fusionner.
+- **Résolution** : Balises remises sur leurs propres lignes, branche `fix/blog-mdx-callout`. `next build` passe en local (46 pages). Fusionné dans `main` le 2026-12-10 (PR 2, commit `d12deef`), avec l'accord d'Abdallah. Production de nouveau en ligne : article corrigé en 200, nouvelles routes présentes.
 - **À faire ensuite** : corriger l'automatisation N8N qui écrit les articles, pour qu'elle mette les balises `<Callout>` sur leurs propres lignes.
-- **Statut** : `ouvert`
+- **Statut** : `résolu` (reste à corriger l'automatisation N8N)
 
 ---

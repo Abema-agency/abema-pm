@@ -42,8 +42,9 @@ Demande d'Abdallah : un dépôt de documents par agent, des livrables au bon for
 - `.claude/launch.json` (NOUVEAU, lancement local), `docs/maquettes/exemples/` (NOUVEAU)
 
 ### Mise en ligne (fin de session)
-- La production Vercel échoue depuis début septembre 2026 : article `content/blog/spi-cpi-evm-guide.mdx` mal formé. Correctif prêt sur la branche `fix/blog-mdx-callout`, vérifié par `next build`, en attente d'accord pour fusion.
-- Tant que ce correctif n'est pas en ligne, la page Équipe n'existe pas sur `pm.abemaagency.com`.
+- La production Vercel échoue depuis début septembre 2026 : article `content/blog/spi-cpi-evm-guide.mdx` mal formé. Corrigé et fusionné dans `main` (PR 2, commit `d12deef`). Production de nouveau en ligne le 2026-12-10.
+- La page Équipe est en ligne sur `pm.abemaagency.com/dashboard/equipe` (vérifié sans connexion : redirection vers la connexion, routes d'agents présentes). Non vérifié une fois connecté.
+- À faire : corriger l'automatisation N8N des articles (balises `<Callout>` sur leurs propres lignes), sinon la production recassera.
 
 ### 3 prochaines étapes
 1. Remplacer la clé `ANTHROPIC_API_KEY` dans `.env.local` (et sur Vercel). Décider du sort de `status_reports` (sécurité par ligne désactivée pour N8N).
