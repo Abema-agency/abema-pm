@@ -7,7 +7,7 @@
 Demande d'Abdallah : un dépôt de documents par agent, des livrables au bon format, un résumé PowerPoint clair.
 
 ### Ce qui a été fait
-- Branche `feat/equipe-agents`, commit `b360bfc`, poussée sur GitHub. PR ouverte vers `main` : https://github.com/Abema-agency/abema-pm/pull/1 (non fusionnée). Laissés hors commit : `.claude/settings.local.json`, `.claude/worktrees/`, `.superpowers/`.
+- Branche `feat/equipe-agents`, commit `b360bfc`, poussée sur GitHub. PR ouverte vers `main` : https://github.com/Abema-agency/abema-pm/pull/1 fusionnée dans `main` le 2026-12-10 (commit `1687cbe`), avec l'accord d'Abdallah. Raccourci créé sur le bureau : « ABEMA PM - Équipe d'agents » vers `pm.abemaagency.com/dashboard/equipe`. Laissés hors commit : `.claude/settings.local.json`, `.claude/worktrees/`, `.superpowers/`.
 - Page `/dashboard/equipe` : recherche « Que voulez-vous faire ? », raccourcis, 9 pôles, 57 agents. Entrée « Équipe d'agents » dans le menu.
 - Page `/dashboard/equipe/[agentId]` : dépôt de documents propre à l'agent (PDF, Word, Excel, CSV, texte, image, 10 Mo par fichier, 8 par mission), demande, lancement, suivi en direct, résultat, téléchargements, bouton « Valider », historique.
 - Page `/dashboard/equipe/missions` : à valider, validé, à relancer.
@@ -40,6 +40,10 @@ Demande d'Abdallah : un dépôt de documents par agent, des livrables au bon for
 - `supabase/migrations/002_agent_missions.sql` (NOUVEAU, appliqué), `003_organizations_member_read.sql` (NOUVEAU, appliqué)
 - `components/layout/AppSidebar.tsx`, `types/supabase.ts`, `package.json`, `package-lock.json` (docx, exceljs, pptxgenjs, mammoth)
 - `.claude/launch.json` (NOUVEAU, lancement local), `docs/maquettes/exemples/` (NOUVEAU)
+
+### Mise en ligne (fin de session)
+- La production Vercel échoue depuis début septembre 2026 : article `content/blog/spi-cpi-evm-guide.mdx` mal formé. Correctif prêt sur la branche `fix/blog-mdx-callout`, vérifié par `next build`, en attente d'accord pour fusion.
+- Tant que ce correctif n'est pas en ligne, la page Équipe n'existe pas sur `pm.abemaagency.com`.
 
 ### 3 prochaines étapes
 1. Remplacer la clé `ANTHROPIC_API_KEY` dans `.env.local` (et sur Vercel). Décider du sort de `status_reports` (sécurité par ligne désactivée pour N8N).
