@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard, Bot, BarChart3,
-  ChevronLeft, ChevronRight, LogOut, TrendingUp,
+  ChevronLeft, ChevronRight, LogOut, TrendingUp, Users,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { createClient } from '@/lib/supabase/client'
@@ -70,6 +70,7 @@ export function AppSidebar({ plan = 'lite', projectId, projectName }: Props) {
       {/* Navigation */}
       <nav className="flex-1 py-4 overflow-y-auto">
         <NavItem href="/dashboard" label="Dashboard" icon={LayoutDashboard} pathname={pathname} collapsed={collapsed} />
+        <NavItem href="/dashboard/equipe" label="Équipe d'agents" icon={Users} pathname={pathname} collapsed={collapsed} />
         <NavItem href="/dashboard/copilote" label="Copilote IA" icon={Bot} pathname={pathname} collapsed={collapsed} />
         {plan === 'team' && (
           <NavItem href="/dashboard/reports" label="Rapports" icon={BarChart3} pathname={pathname} collapsed={collapsed} />

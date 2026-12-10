@@ -550,6 +550,96 @@ export interface Database {
         }
         Relationships: []
       }
+      agent_documents: {
+        Row: {
+          id: string
+          user_id: string
+          project_id: string | null
+          agent_id: string
+          name: string
+          storage_path: string
+          mime_type: string | null
+          size_bytes: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          project_id?: string | null
+          agent_id: string
+          name: string
+          storage_path: string
+          mime_type?: string | null
+          size_bytes: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          project_id?: string | null
+          agent_id?: string
+          name?: string
+          storage_path?: string
+          mime_type?: string | null
+          size_bytes?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
+      agent_missions: {
+        Row: {
+          id: string
+          user_id: string
+          project_id: string | null
+          agent_id: string
+          request: string
+          status: 'running' | 'to_validate' | 'validated' | 'failed'
+          document_names: string[]
+          result: Json | null
+          error: string | null
+          model: string | null
+          input_tokens: number | null
+          output_tokens: number | null
+          validated_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          project_id?: string | null
+          agent_id: string
+          request: string
+          status?: 'running' | 'to_validate' | 'validated' | 'failed'
+          document_names?: string[]
+          result?: Json | null
+          error?: string | null
+          model?: string | null
+          input_tokens?: number | null
+          output_tokens?: number | null
+          validated_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          project_id?: string | null
+          agent_id?: string
+          request?: string
+          status?: 'running' | 'to_validate' | 'validated' | 'failed'
+          document_names?: string[]
+          result?: Json | null
+          error?: string | null
+          model?: string | null
+          input_tokens?: number | null
+          output_tokens?: number | null
+          validated_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: Record<string, never>
