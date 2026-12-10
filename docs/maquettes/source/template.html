@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABEMA PM · Équipe d'agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0F;--bg2:#0D0D16;--panel:#12121B;--panel2:#191926;--line:rgba(240,235,224,.09);--line2:rgba(240,235,224,.18);
+  --ink:#F0EBE0;--sand:#C4BAA6;--mut:#958B7A;--accent:#F59E0B;--accent2:#FBBF24;--on-accent:#0A0A0F;
+  --ok:#22C55E;--soon:#F59E0B;--new:#60A5FA;--danger:#F87171;
+  --shadow:0 14px 36px -18px rgba(0,0,0,.85);--glow:rgba(245,158,11,.14);
+  --display:'Big Shoulders Display',Bahnschrift,'Arial Narrow',Impact,sans-serif;
+  --text:Mulish,'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  --r:14px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=light]{
+  --bg:#F5F1E8;--bg2:#EDE8DC;--panel:#FFFFFF;--panel2:#FAF7F0;--line:rgba(30,24,10,.12);--line2:rgba(30,24,10,.24);
+  --ink:#1C170D;--sand:#463F31;--mut:#6B6252;--accent:#B45309;--accent2:#92400E;--on-accent:#FFFFFF;
+  --ok:#15803D;--soon:#B45309;--new:#1D4ED8;--danger:#B91C1C;
+  --shadow:0 10px 28px -18px rgba(40,30,10,.35);--glow:rgba(180,83,9,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 12px;border-radius:8px;z-index:50}
+.skip:focus{left:8px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* structure */
+.app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+.side{background:var(--bg2);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;overflow:auto}
+.brand{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.05em;line-height:1}
+.brand b{color:var(--accent)}
+.brand small{display:block;font-family:var(--text);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--sand);font-weight:600;font-size:15px;transition:background .2s var(--ease),color .2s}
+.nav button:hover{background:var(--panel)}
+.nav button[aria-current=page]{background:var(--glow);color:var(--accent2);box-shadow:inset 3px 0 0 var(--accent)}
+.nav .count{margin-left:auto;font-size:12px;background:var(--panel2);border:1px solid var(--line);padding:1px 8px;border-radius:999px;color:var(--sand)}
+.sidebox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);font-size:13px;color:var(--sand)}
+.sidebox small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.sidebox b{color:var(--ink);font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--mut)}
+.ghost{background:transparent;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;color:var(--sand);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px}
+.ghost:hover{border-color:var(--accent);color:var(--ink)}
+.col{min-width:0;display:flex;flex-direction:column}
+.top{display:none;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2);position:sticky;top:0;z-index:10}
+.top .brand{font-size:22px}
+main{padding:32px clamp(16px,4vw,44px) 60px;max-width:1180px;width:100%;margin:0 auto}
+.tabs{display:none}
+
+/* typographie */
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,54px);letter-spacing:.02em;line-height:1.02;text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.03em;line-height:1.1}
+h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:8px}
+.lead{color:var(--sand);font-size:17px;max-width:60ch;margin-top:10px}
+.block{margin-top:44px}
+.block>h2+.lead{margin-bottom:18px}
+.rise{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+
+/* accueil */
+.hero{padding:28px clamp(18px,4vw,36px) 26px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(110% 140% at 0% 0%,var(--glow),transparent 60%),var(--panel);box-shadow:var(--shadow)}
+.ask{margin-top:22px;display:flex;align-items:center;gap:12px;background:var(--bg);border:1.5px solid var(--line2);border-radius:14px;padding:4px 16px;transition:border-color .2s}
+.ask:focus-within{border-color:var(--accent)}
+.ask svg{color:var(--accent)}
+.ask input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:14px 0;font-size:18px}
+.ask input::placeholder{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--sand);min-height:40px;transition:all .2s var(--ease)}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#res{margin-top:18px}
+.resnote{font-size:14px;color:var(--sand);margin-bottom:10px}
+.empty{color:var(--mut);font-size:15px;padding:14px 0}
+
+/* cartes agent */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ag{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel2);transition:transform .2s var(--ease),border-color .2s;min-height:128px}
+.ag:hover{transform:translateY(-2px);border-color:var(--c,var(--accent))}
+.ag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ag .hd{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px;color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 15%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--accent)) 35%,transparent)}
+.ag .nm{font-weight:700;font-size:15px;line-height:1.25}
+.ag .id{font-size:12px;color:var(--mut);letter-spacing:.06em}
+.ag .ms{font-size:13.5px;color:var(--sand);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ag .ft{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--s) 40%,transparent);color:var(--s);background:color-mix(in srgb,var(--s) 12%,transparent)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--s)}
+.pill.A{--s:var(--ok)}.pill.D{--s:var(--soon)}.pill.N{--s:var(--new)}
+:root[data-theme=light] .num,:root[data-theme=light] .mini b{color:color-mix(in srgb,var(--c,var(--accent)) 45%,var(--ink))}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--sand)}
+
+/* étapes */
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}
+.stepbtn{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:6px;transition:all .2s var(--ease);position:relative}
+.stepbtn:hover{border-color:var(--line2)}
+.stepbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stepbtn .n{font-family:var(--display);font-weight:800;font-size:22px;color:var(--mut);line-height:1}
+.stepbtn .t{font-size:13.5px;font-weight:700;line-height:1.25}
+.stepbtn[aria-pressed=true]{border-color:var(--accent);background:var(--glow)}
+.stepbtn[aria-pressed=true] .n{color:var(--accent2)}
+.stepbtn.done .n{color:var(--ok)}
+.etapebox{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px}
+.etapebox>p{color:var(--sand);margin-bottom:14px}
+details.relais{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.relais summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--accent2);min-height:32px}
+ol.rl{margin:10px 0 0;padding-left:22px;color:var(--sand);font-size:14.5px;display:grid;gap:8px}
+.ref{all:unset;cursor:pointer;font-weight:700;color:var(--ink);border-bottom:1px dashed var(--line2)}
+.ref:hover{color:var(--accent2);border-color:var(--accent)}
+.ref:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* projet */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px}
+.fld label,.fld .lb{display:block;font-size:13px;font-weight:700;color:var(--sand);margin-bottom:6px}
+.fld input,.fld textarea{width:100%;background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:11px 12px;min-height:46px}
+.fld input:focus,.fld textarea:focus{border-color:var(--accent);outline:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line2);border-radius:10px;overflow:hidden;min-height:46px}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:10px 8px;font-size:14px;font-weight:700;color:var(--sand)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:44px}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--panel)}
+.stat b{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:var(--accent2);display:block}
+.stat span{font-size:14px;color:var(--sand)}
+
+/* organigramme */
+.org{margin-top:26px;display:flex;flex-direction:column;align-items:center}
+.chef{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);transition:transform .2s var(--ease),border-color .2s,background .2s;width:100%}
+.chef:hover{transform:translateY(-2px);border-color:var(--c)}
+.chef:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chef[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--panel))}
+.av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:22px;color:#0A0A0F;background:var(--c)}
+.chef .who{font-weight:700;font-size:16px;line-height:1.2}
+.chef .rolep{font-size:13px;color:var(--sand);line-height:1.3}
+.chef .pn{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:700}
+:root[data-theme=light] .chef .pn{color:var(--mut)}
+.chef .ct{margin-left:auto;font-family:var(--display);font-weight:800;font-size:22px;color:var(--sand);text-align:right;line-height:1}
+.chef .ct small{display:block;font-family:var(--text);font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.chef.root{max-width:420px;box-shadow:var(--shadow)}
+.trunk{width:2px;height:26px;background:var(--line2)}
+.poles{width:100%;border:1px solid var(--line2);border-radius:20px;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;background:var(--bg2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;color:var(--sand);align-items:center}
+.pdetail{margin-top:26px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:var(--r);background:var(--panel);padding:20px;scroll-margin-top:80px}
+.pdetail .ph{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pdetail .ph h2{font-size:28px}
+.pdetail .pitch{color:var(--sand);margin:12px 0 16px;max-width:70ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.renf{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--sand)}
+.renf code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:2px 4px 2px 0;display:inline-block;color:var(--sand)}
+
+/* chaîne */
+.tl{margin-top:26px;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px}
+.step .n{font-family:var(--display);font-weight:800;font-size:44px;line-height:.9;color:var(--accent2)}
+.step h2{font-size:24px}
+.step p{color:var(--sand);margin:6px 0 12px}
+.minis{display:flex;flex-wrap:wrap;gap:6px}
+.mini{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--sand)}
+.mini b{color:var(--c,var(--accent2));margin-right:4px}
+.mini:hover{border-color:var(--c,var(--accent));color:var(--ink)}
+.mini:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.flow div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)}
+.flow b{display:block;font-size:15px}
+.flow span{font-size:13px;color:var(--sand)}
+.flow i{font-style:normal;font-family:var(--display);font-weight:800;color:var(--accent2);font-size:20px}
+
+/* missions */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:24px;align-items:start}
+.lane{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);padding:12px;min-height:140px}
+.lane h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.lane h3 span{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--sand)}
+.mc{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;background:var(--panel);padding:12px;margin-bottom:10px;font-size:14px}
+.mc .a{font-weight:700}
+.mc .d{color:var(--sand);margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mc .m{font-size:12px;color:var(--mut);margin-bottom:10px}
+.mc .acts{display:flex;flex-wrap:wrap;gap:6px}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn.sm,.ghost.sm{min-height:36px;padding:6px 10px;font-size:13px;border-radius:8px}
+.ghost.warn:hover{border-color:var(--danger);color:var(--danger)}
+.emptybox{margin-top:24px;border:1.5px dashed var(--line2);border-radius:var(--r);padding:28px;text-align:center;color:var(--sand)}
+.emptybox .btn{margin-top:14px}
+
+/* fiche agent */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);width:min(560px,100vw);max-width:100vw;height:100vh;max-height:100vh;margin:0 0 0 auto;box-shadow:var(--shadow);border-left:1px solid var(--line2)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog[open]{animation:slide .28s var(--ease)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.sh{display:flex;flex-direction:column;height:100%}
+.sh header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;border-top:3px solid var(--c)}
+.sh header .num{width:48px;height:48px;font-size:21px}
+.sh header h2{font-size:26px}
+.sh header .sub{font-size:13px;color:var(--sand);margin-top:4px}
+.x{margin-left:auto;background:transparent;border:1px solid var(--line2);border-radius:10px;width:44px;height:44px;display:grid;place-items:center;color:var(--sand);flex:none}
+.x:hover{border-color:var(--accent);color:var(--ink)}
+.sh .body{padding:18px 20px 28px;overflow:auto;display:grid;gap:20px;flex:1}
+.sh .mission{font-size:17px;color:var(--ink)}
+.sh ul,.sh ol{margin:0;padding-left:20px;color:var(--sand);font-size:15px;display:grid;gap:5px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.give{border:1px solid var(--line2);border-radius:var(--r);padding:16px;background:var(--panel2);display:grid;gap:12px}
+.give .row{display:flex;flex-wrap:wrap;gap:8px}
+pre.fiche{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--sand);max-height:280px;overflow:auto}
+.give details summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--accent2);min-height:28px}
+.note{font-size:14px;color:var(--sand);border-left:3px solid var(--accent);padding:4px 0 4px 12px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* mobile */
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{display:flex}
+  main{padding:20px 16px 96px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--bg2);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+  .tabs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;font-size:11.5px;font-weight:700;color:var(--mut);min-height:56px;justify-content:center}
+  .tabs button[aria-current=page]{color:var(--accent2)}
+  .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+  .rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .board{grid-template-columns:1fr}
+  .lane{min-height:0}
+  .step{grid-template-columns:1fr;gap:6px}
+  .step .n{font-size:32px}
+  dialog{width:100vw;border-left:0}
+  #toast{bottom:84px}
+  .chef .ct{display:none}
+}
+@media (max-width:420px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="app">
+  <aside class="side" aria-label="Navigation">
+    <div class="brand">ABEMA <b>PM</b><small>Équipe d'agents</small></div>
+    <nav class="nav" id="nav" aria-label="Écrans"></nav>
+    <div class="sidebox" id="sideproj"></div>
+    <div class="foot">
+      <button class="ghost" data-act="theme" type="button"></button>
+      <span id="footnote"></span>
+    </div>
+  </aside>
+  <div class="col">
+    <header class="top">
+      <div class="brand">ABEMA <b>PM</b></div>
+      <button class="ghost sm" data-act="theme" type="button"></button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Écrans"></nav>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const plur = (n, s, p) => n + ' ' + (n > 1 ? p || s + 's' : s);
+
+/* index */
+const A = new Map(D.agents.map((a) => [a.id, a]));
+const P = new Map(D.poles.map((p) => [p.id, p]));
+const E = new Map(D.etapes.map((e) => [e.id, e]));
+for (const p of D.poles) for (const id of p.agents) A.get(id).pole = p.id;
+for (const a of D.agents) {
+  a.k1 = norm([a.nom, ...a.declencheurs, ...a.sorties].join(' | '));
+  a.k2 = norm([a.mission, a.famille, ...a.entrees].join(' | '));
+  a.amont = D.liens.filter((l) => l[1] === a.id).map((l) => l[0]);
+  a.aval = D.liens.filter((l) => l[0] === a.id).map((l) => l[1]);
+}
+const STAT = { A: 'Actif', D: 'Bientôt', N: 'Nouveau' };
+const STEPS = D.etapes.filter((e) => e.id !== 'E0');
+const LANES = ['À lancer', 'En cours', 'À valider', 'Validé'];
+const NEXT = ['Démarrer', 'Envoyer à valider', 'Valider'];
+const SECTEURS = ['Bâtiment et travaux', 'Informatique', 'Industrie', 'Événementiel', 'Services', 'Commerce'];
+
+/* mémoire locale */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('abema-agents:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('abema-agents:' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } },
+};
+const state = {
+  view: 'accueil', pole: 'direction', filtre: 'tous', q: '', chip: null,
+  projet: Object.assign({ nom: '', secteur: '', profil: 'tous', etape: 'E1' }, store.get('projet', {})),
+  missions: store.get('missions', []),
+  theme: store.get('theme', 'dark'),
+};
+
+/* icônes */
+const IC = {
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.8.2 5 2.5 5 5.5"/>',
+  path: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h6a4 4 0 010 8h-2a4 4 0 000 8h6" transform="translate(0 -2)"/>',
+  list: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+};
+const ic = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const NAV = [['accueil', 'Accueil', 'home'], ['equipe', 'Équipe', 'team'], ['chaine', 'Parcours', 'path'], ['missions', 'Missions', 'list']];
+
+/* recherche de besoin */
+const STOP = new Set('les des une pour avec dans sur mon mes que qui est faire fais veux veut besoin comment quel quelle notre nos cet cette aux nous vous votre vos son ses leur par pas plus tout tous'.split(' '));
+const tokens = (q) => norm(q).split(/[^a-z0-9]+/).filter((t) => t.length > 2 && !STOP.has(t)).map((t) => { const r = t.replace(/(er|ez|ent|ons|es|e|s|x)$/, ''); return t.length > 5 && r.length >= 4 ? r : t; });
+function chercher(q) {
+  const ts = tokens(q);
+  if (!ts.length) return [];
+  const sc = new Map();
+  const add = (id, n) => sc.set(id, (sc.get(id) || 0) + n);
+  for (const a of D.agents) for (const t of ts) { if (a.k1.includes(t)) add(a.id, 3); else if (a.k2.includes(t)) add(a.id, 1); }
+  for (const r of D.routage) {
+    const h = norm(r.q); let m = 0;
+    for (const t of ts) if (h.includes(t)) m++;
+    if (m) r.agents.forEach((id, i) => add(id, m * 4 - (i ? 1 : 0)));
+  }
+  return [...sc].sort((x, y) => y[1] - x[1]).slice(0, 6).map(([id]) => A.get(id));
+}
+
+/* composants */
+const col = (a) => P.get(a.pole).couleur;
+const short = (id) => id.slice(3);
+function carte(a, i = 0) {
+  const p = P.get(a.pole);
+  return `<button class="ag rise" style="--c:${p.couleur};--i:${i}" data-agent="${a.id}" type="button" aria-label="${esc(a.id + ' ' + a.nom)}, ouvrir la fiche">
+    <span class="hd"><span class="num" aria-hidden="true">${short(a.id)}</span><span><span class="nm">${esc(a.nom)}</span><br><span class="id">${a.id} · Pôle ${esc(p.nom)}</span></span></span>
+    <span class="ms">${esc(a.mission)}</span>
+    <span class="ft"><span class="pill ${a.statut}">${STAT[a.statut]}</span><span class="tag">${esc(E.get(a.etape).nom)}</span></span>
+  </button>`;
+}
+const mini = (id) => { const a = A.get(id); return `<button class="mini" style="--c:${col(a)}" data-agent="${id}" type="button"><b>${short(id)}</b>${esc(a.nom)}</button>`; };
+const lier = (t) => esc(t).replace(/AG-\d\d/g, (id) => `<button class="ref" data-agent="${id}" type="button">${esc(A.get(id).nom)}</button>`);
+const chefCard = (p, root) => `<button class="chef${root ? ' root' : ''}" style="--c:${p.couleur}" data-pole="${p.id}" type="button" aria-pressed="${state.pole === p.id}">
+    <span class="av" aria-hidden="true">${esc(p.chef[0])}</span>
+    <span><span class="pn">${esc(p.nom)}</span><br><span class="who">${esc(p.chef)}</span><br><span class="rolep">${esc(p.role)}</span></span>
+    <span class="ct">${p.agents.length}<small>${p.agents.length > 1 ? 'agents' : 'agent'}</small></span>
+  </button>`;
+
+/* écran : accueil */
+function resHtml() {
+  let list = [], note = '';
+  if (state.chip !== null) {
+    const c = raccourcis()[state.chip];
+    list = c.agents.map((id) => A.get(id));
+    note = `Pour « ${esc(c.label)} », Salma vous propose ${list.length > 1 ? 'ces agents, dans cet ordre' : 'cet agent'} :`;
+  } else if (state.q.trim()) {
+    list = chercher(state.q);
+    note = list.length ? 'Salma vous propose :' : '';
+    if (!list.length) return `<p class="empty">Aucun agent trouvé pour ces mots. Essayez « planning », « budget », « réunion » ou « risque », ou ouvrez l'écran Équipe.</p>`;
+  }
+  if (!list.length) return '';
+  return `<p class="resnote">${note}</p><div class="cards">${list.map(carte).join('')}</div>`;
+}
+const raccourcis = () => (state.projet.profil === 'opc' ? D.raccourcis.opc : D.raccourcis.tous);
+const chipsHtml = () => raccourcis().map((c, i) => `<button class="chip" type="button" data-chip="${i}" aria-pressed="${state.chip === i}">${esc(c.label)}</button>`).join('');
+function etapeHtml() {
+  const e = E.get(state.projet.etape);
+  const ags = D.agents.filter((a) => a.etape === e.id);
+  return `<p>${esc(e.objet)}</p>
+    <h3>${plur(ags.length, 'agent')} à cette étape</h3>
+    <div class="cards">${ags.map(carte).join('')}</div>
+    <details class="relais"><summary>Qui passe le relais à qui</summary><ol class="rl">${D.relais[e.id].map((t) => `<li>${lier(t)}</li>`).join('')}</ol></details>`;
+}
+const railHtml = () => STEPS.map((e, i) => {
+  const cur = STEPS.findIndex((s) => s.id === state.projet.etape);
+  return `<button class="stepbtn${i < cur ? ' done' : ''}" type="button" data-etape="${e.id}" aria-pressed="${i === cur}"><span class="n">${i + 1}</span><span class="t">${esc(e.nom)}</span></button>`;
+}).join('');
+function vAccueil() {
+  const n = (s) => D.agents.filter((a) => a.statut === s).length;
+  const pr = state.projet;
+  return `<section class="hero rise">
+      <p class="eyebrow">Votre équipe de ${D.agents.length} agents</p>
+      <h1>Que voulez-vous faire ?</h1>
+      <p class="lead">Dites-le avec vos mots. Salma, votre directrice de projet, vous envoie vers le bon agent.</p>
+      <label class="ask">${ic('search')}<input id="q" type="search" autocomplete="off" placeholder="Exemple : faire le planning du projet" aria-label="Votre besoin" value="${esc(state.q)}"></label>
+      <div class="chips" id="chips" role="group" aria-label="Besoins fréquents">${chipsHtml()}</div>
+      <div id="res" aria-live="polite">${resHtml()}</div>
+    </section>
+    <section class="block">
+      <h2>Où en est votre projet ?</h2>
+      <p class="lead">Choisissez l'étape. Vous voyez les agents utiles maintenant.</p>
+      <div class="rail" id="rail" role="group" aria-label="Étapes du projet">${railHtml()}</div>
+      <div class="etapebox" id="etapebox">${etapeHtml()}</div>
+    </section>
+    <section class="block">
+      <h2>Votre projet</h2>
+      <p class="lead">Ces informations sont reprises dans chaque mission. Elles restent sur cet appareil.</p>
+      <div class="form">
+        <div class="fld"><label for="pnom">Nom du projet</label><input id="pnom" data-proj="nom" value="${esc(pr.nom)}" placeholder="Exemple : Rénovation de l'agence"></div>
+        <div class="fld"><label for="psec">Secteur</label><input id="psec" data-proj="secteur" list="secteurs" value="${esc(pr.secteur)}" placeholder="Exemple : Services"><datalist id="secteurs">${SECTEURS.map((s) => `<option value="${esc(s)}">`).join('')}</datalist></div>
+        <div class="fld"><span class="lb" id="lbprof">Type de projet</span>
+          <div class="seg" role="group" aria-labelledby="lbprof">
+            <button type="button" data-profil="tous" aria-pressed="${pr.profil === 'tous'}">Tous secteurs</button>
+            <button type="button" data-profil="opc" aria-pressed="${pr.profil === 'opc'}">Chantier</button>
+          </div>
+          <p class="hint">« Chantier » ajoute le vocabulaire et les formats d'une mission de coordination de travaux.</p>
+        </div>
+      </div>
+    </section>
+    <section class="stats" aria-label="L'équipe en chiffres">
+      <div class="stat"><b>${D.agents.length}</b><span>agents, chacun avec un métier</span></div>
+      <div class="stat"><b>${D.poles.length}</b><span>responsables de pôle</span></div>
+      <div class="stat"><b>${STEPS.length}</b><span>étapes, de l'offre à la clôture</span></div>
+      <div class="stat"><b>${n('A')}</b><span>déjà actifs, ${n('D')} bientôt, ${n('N')} nouveaux</span></div>
+    </section>`;
+}
+
+/* écran : équipe */
+function poleHtml() {
+  const p = P.get(state.pole);
+  const all = p.agents.map((id) => A.get(id));
+  const list = state.filtre === 'tous' ? all : all.filter((a) => a.statut === state.filtre);
+  const f = (k, l) => `<button class="chip" type="button" data-filtre="${k}" aria-pressed="${state.filtre === k}">${l}</button>`;
+  const r = D.renforts[p.id];
+  const rf = [...r.tous, ...(state.projet.profil === 'opc' ? r.opc : [])];
+  return `<div class="ph"><span class="av" aria-hidden="true">${esc(p.chef[0])}</span><div><p class="eyebrow">Pôle ${esc(p.nom)}</p><h2 id="poleTitle">${esc(p.chef)}, ${esc(p.role.toLowerCase())}</h2></div></div>
+    <p class="pitch">${esc(p.pitch)}</p>
+    <div class="filters" role="group" aria-label="Filtrer par état">${f('tous', 'Tous (' + all.length + ')')}${['A', 'D', 'N'].filter((s) => all.some((a) => a.statut === s)).map((s) => f(s, STAT[s] + ' (' + all.filter((a) => a.statut === s).length + ')')).join('')}</div>
+    <div class="cards">${list.map(carte).join('') || '<p class="empty">Aucun agent dans cet état.</p>'}</div>
+    ${rf.length ? `<div class="renf"><h3>Compétences d'appui du pôle</h3>${rf.map((s) => `<code>${esc(s)}</code>`).join('')}</div>` : ''}`;
+}
+function vEquipe() {
+  const [root, ...rest] = D.poles;
+  return `<header class="rise"><p class="eyebrow">Organisation</p><h1>L'équipe</h1>
+      <p class="lead">Une directrice, ${rest.length} responsables de pôle, ${D.agents.length} agents. Touchez un pôle pour voir ses agents.</p></header>
+    <div class="org">${chefCard(root, true)}<div class="trunk" aria-hidden="true"></div>
+      <div class="poles">${rest.map((p) => chefCard(p)).join('')}</div></div>
+    <div class="legend"><span class="pill A">Actif</span> déjà dans l'application
+      <span class="pill D">Bientôt</span> en cours de déploiement
+      <span class="pill N">Nouveau</span> prêt, pas encore dans l'application</div>
+    <section class="pdetail" id="pdetail" style="--c:${P.get(state.pole).couleur}" aria-labelledby="poleTitle">${poleHtml()}</section>`;
+}
+
+/* écran : parcours */
+function vChaine() {
+  const trans = D.agents.filter((a) => a.etape === 'E0' && !a.horsPm);
+  return `<header class="rise"><p class="eyebrow">De l'offre à la clôture</p><h1>Le parcours</h1>
+      <p class="lead">Six étapes. À chaque étape, des agents précis et un ordre de passage. Vous gardez la décision.</p></header>
+    <div class="tl">${STEPS.map((e, i) => {
+      const ags = D.agents.filter((a) => a.etape === e.id);
+      return `<article class="step rise" style="--i:${i}"><div class="n" aria-hidden="true">${i + 1}</div><div>
+        <h2>${esc(e.nom)}</h2><p>${esc(e.objet)}</p>
+        <div class="minis">${ags.map((a) => mini(a.id)).join('')}</div>
+        <details class="relais"><summary>Qui passe le relais à qui</summary><ol class="rl">${D.relais[e.id].map((t) => `<li>${lier(t)}</li>`).join('')}</ol></details>
+      </div></article>`;
+    }).join('')}</div>
+    <section class="block"><h2>Utiles à toute étape</h2><p class="lead">${esc(E.get('E0').objet)}</p>
+      <div class="minis" style="margin-top:16px">${trans.map((a) => mini(a.id)).join('')}</div></section>
+    <section class="block"><h2>Avant chaque remise</h2><p class="lead">Aucun document ne sort sans ces quatre passages.</p>
+      <div class="flow">
+        <div><i>1</i><b>Réécriture claire</b><span>Phrases courtes, sans jargon.</span></div>
+        <div><i>2</i><b>Nettoyage</b><span>Aucune trace de rédaction automatique.</span></div>
+        <div><i>3</i><b>Contrôle avant remise</b><span>Chiffres, dates et sources vérifiés.</span></div>
+        <div><i>4</i><b>Votre validation</b><span>Vous relisez, vous décidez.</span></div>
+      </div></section>`;
+}
+
+/* écran : missions */
+function missionCard(m) {
+  const a = A.get(m.agent);
+  const acts = [];
+  if (m.statut < 3) acts.push(`<button class="btn sm" type="button" data-m="next" data-id="${m.id}">${NEXT[m.statut]}</button>`);
+  acts.push(`<button class="ghost sm" type="button" data-m="copy" data-id="${m.id}">Copier la fiche</button>`);
+  if (m.statut > 0) acts.push(`<button class="ghost sm" type="button" data-m="prev" data-id="${m.id}">Retour</button>`);
+  acts.push(`<button class="ghost sm warn" type="button" data-m="del" data-id="${m.id}">Supprimer</button>`);
+  return `<div class="mc" style="--c:${col(a)}"><button class="ref a" type="button" data-agent="${a.id}">${a.id} ${esc(a.nom)}</button>
+    <div class="d">${esc(m.demande || 'Demande non précisée')}</div>
+    <div class="m">${esc(m.projet || 'Projet non nommé')} · ${esc(m.date)}</div><div class="acts">${acts.join('')}</div></div>`;
+}
+function vMissions() {
+  const head = `<header class="rise"><p class="eyebrow">Suivi</p><h1>Vos missions</h1>
+    <p class="lead">Chaque mission confiée à un agent avance ici, jusqu'à votre validation.</p></header>`;
+  if (!state.missions.length) return head + `<div class="emptybox"><p>Aucune mission pour l'instant. Choisissez un agent et confiez-lui une première mission.</p><button class="btn" type="button" data-go="accueil">Trouver un agent</button></div>`;
+  return head + `<div class="board">${LANES.map((l, i) => {
+    const ms = state.missions.filter((m) => m.statut === i);
+    return `<section class="lane" aria-label="${l}"><h3>${l}<span>${ms.length}</span></h3>${ms.map(missionCard).join('')}</section>`;
+  }).join('')}</div>`;
+}
+
+/* fiche de mission */
+function fiche(a, demande, projet) {
+  const p = P.get(a.pole), pr = projet || state.projet, e = E.get(a.etape);
+  const skills = ['abema-socle', 'pmbok-hybrid'];
+  if (pr.profil === 'opc') skills.push('abema-profil-construction-opc');
+  if (a.skill) skills.push(a.skill);
+  const bloc = (t, l) => (l.length ? ['', t + ' :', ...l.map((x) => '- ' + x)] : []);
+  const noms = (ids) => ids.map((id) => id + ' ' + A.get(id).nom);
+  return [
+    'MISSION ABEMA PM',
+    'Agent : ' + a.id + ' ' + a.nom,
+    'Pôle : ' + p.nom + ' (' + p.chef + ', ' + p.role.toLowerCase() + ')',
+    'Projet : ' + (pr.nom || 'à préciser') + (pr.secteur ? ' · ' + pr.secteur : ''),
+    'Type de projet : ' + (pr.profil === 'opc' ? 'chantier (profil construction-opc)' : 'tous secteurs'),
+    'Étape : ' + e.nom,
+    '', 'Demande :', demande.trim() || 'à préciser',
+    '', 'Compétences à charger, dans cet ordre : ' + skills.join(', '),
+    ...bloc('Entrées à réunir', a.entrees),
+    ...bloc('Livrables attendus', a.sorties),
+    ...bloc("Règles de l'agent", a.regles),
+    ...bloc('Reçoit le travail de', noms(a.amont)),
+    ...bloc('Transmet ensuite à', noms(a.aval)),
+    '', 'Avant remise : humanizer en mode technique, zero-trace-ia, puis contrôle avant remise.',
+    'Donnée absente : écrire « non tracé », sans supposition.',
+    'La décision reste au dirigeant ou au client.',
+  ].join('\n');
+}
+
+/* fiche agent */
+function sheetHtml(a) {
+  const p = P.get(a.pole);
+  const sec = (t, l, o) => (l.length ? `<section><h3>${t}</h3><${o ? 'ol' : 'ul'}>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</${o ? 'ol' : 'ul'}></section>` : '');
+  const rel = (t, ids) => (ids.length ? `<section><h3>${t}</h3><div class="minis">${ids.map(mini).join('')}</div></section>` : '');
+  const give = a.horsPm
+    ? `<p class="note">${esc(a.horsPm)}</p>`
+    : `<section class="give" aria-labelledby="giveT"><h3 id="giveT" style="margin:0">Confier une mission</h3>
+        <div class="fld"><label for="dem">Votre demande, avec vos mots</label><textarea id="dem" rows="3" placeholder="Exemple : ${esc(a.declencheurs[0] || 'ce que vous attendez de cet agent')}"></textarea></div>
+        <div class="row"><button class="btn" type="button" data-act="addmission" data-id="${a.id}">Ajouter aux missions</button><button class="ghost" type="button" data-act="copyfiche" data-id="${a.id}">Copier la fiche</button></div>
+        <details id="fichebox"><summary>Voir la fiche de mission</summary><pre class="fiche" id="fiche">${esc(fiche(a, ''))}</pre></details>
+        <p class="hint">La fiche se colle dans Claude, où les compétences de l'agent sont installées.</p></section>`;
+  return `<div class="sh" style="--c:${p.couleur}">
+    <header><span class="num" aria-hidden="true">${short(a.id)}</span>
+      <div><p class="eyebrow" style="color:var(--mut)">${a.id} · Pôle ${esc(p.nom)}, ${esc(p.chef)}</p><h2 id="sheetTitle">${esc(a.nom)}</h2>
+      <div class="meta" style="margin-top:8px"><span class="pill ${a.statut}">${STAT[a.statut]}</span><span class="tag">${esc(E.get(a.etape).nom)}</span></div></div>
+      <button class="x" type="button" data-act="close" aria-label="Fermer la fiche">${ic('close')}</button></header>
+    <div class="body">
+      <p class="mission">${esc(a.mission)}</p>
+      ${give}
+      ${sec('Ce qu’il lui faut', a.entrees)}
+      ${sec('Ce qu’il vous remet', a.sorties)}
+      ${sec('Comment il travaille', a.etapes, true)}
+      ${sec('Ses règles', a.regles)}
+      ${rel('Il reçoit le travail de', a.amont)}
+      ${rel('Il transmet ensuite à', a.aval)}
+      ${a.skill ? `<section><h3>Sous le capot</h3><p style="font-size:14px;color:var(--sand)"><span class="mono">${esc(a.skill)}</span> ${esc(D.skills[a.skill] || '')}</p>${a.pmbok.length ? `<p style="font-size:13px;color:var(--mut);margin-top:6px">Processus PMBOK 8 : ${a.pmbok.map(esc).join(', ')}</p>` : ''}</section>` : ''}
+    </div></div>`;
+}
+function openAgent(id) {
+  const d = $('#sheet');
+  d.innerHTML = sheetHtml(A.get(id));
+  d.dataset.agent = id;
+  if (!d.open) d.showModal();
+  d.querySelector('.body').scrollTop = 0;
+}
+
+/* rendu */
+const VIEWS = { accueil: vAccueil, equipe: vEquipe, chaine: vChaine, missions: vMissions };
+function chrome() {
+  const open = state.missions.filter((m) => m.statut < 3).length;
+  const btn = ([k, l, i]) => `<button type="button" data-go="${k}"${state.view === k ? ' aria-current="page"' : ''}>${ic(i)}<span>${l}</span>${k === 'missions' && open ? `<span class="count">${open}</span>` : ''}</button>`;
+  $('#nav').innerHTML = NAV.map(btn).join('');
+  $('#tabs').innerHTML = NAV.map(([k, l, i]) => `<button type="button" data-go="${k}"${state.view === k ? ' aria-current="page"' : ''}>${ic(i)}<span>${l}</span></button>`).join('');
+  const pr = state.projet;
+  $('#sideproj').innerHTML = `<small>Projet en cours</small><b>${esc(pr.nom || 'Sans nom')}</b>${esc(E.get(pr.etape).nom)} · ${pr.profil === 'opc' ? 'chantier' : 'tous secteurs'}`;
+  document.querySelectorAll('[data-act=theme]').forEach((b) => { b.textContent = state.theme === 'dark' ? 'Mode clair' : 'Mode sombre'; });
+  $('#footnote').textContent = 'Catalogue des agents, version ' + D.meta.catalogue + ' du ' + D.meta.dateCatalogue.split('-').reverse().join('/');
+}
+function render(focus) {
+  document.documentElement.dataset.theme = state.theme;
+  $('#main').innerHTML = VIEWS[state.view]();
+  chrome();
+  if (focus) { window.scrollTo(0, 0); $('#main').focus({ preventScroll: true }); }
+}
+let toastT;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); }
+async function copier(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    (document.querySelector('dialog[open]') || document.body).appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    ta.remove(); if (!ok) { toast('Copie impossible : sélectionnez le texte de la fiche'); return; }
+  }
+  toast('Fiche copiée');
+}
+const saveM = () => store.set('missions', state.missions);
+
+/* événements */
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('button');
+  if (!t) { if (ev.target.id === 'sheet') $('#sheet').close(); return; }
+  const d = t.dataset;
+  if (d.agent) return openAgent(d.agent);
+  if (d.go) { if ($('#sheet').open) $('#sheet').close(); state.view = d.go; return render(true); }
+  if (d.pole) {
+    state.pole = d.pole; state.filtre = 'tous';
+    if (state.view !== 'equipe') { state.view = 'equipe'; render(true); } else render();
+    return $('#pdetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (d.filtre) { state.filtre = d.filtre; $('#pdetail').innerHTML = poleHtml(); return; }
+  if (d.chip !== undefined) {
+    const i = Number(d.chip); state.chip = state.chip === i ? null : i; state.q = ''; $('#q').value = '';
+    $('#chips').innerHTML = chipsHtml(); $('#res').innerHTML = resHtml(); return;
+  }
+  if (d.etape) { state.projet.etape = d.etape; store.set('projet', state.projet); $('#rail').innerHTML = railHtml(); $('#etapebox').innerHTML = etapeHtml(); return chrome(); }
+  if (d.profil) { state.projet.profil = d.profil; state.chip = null; store.set('projet', state.projet); return render(); }
+  if (d.m) {
+    const m = state.missions.find((x) => x.id === d.id); if (!m) return;
+    if (d.m === 'copy') return copier(fiche(A.get(m.agent), m.demande, m.ctx));
+    if (d.m === 'next') m.statut = Math.min(3, m.statut + 1);
+    if (d.m === 'prev') m.statut = Math.max(0, m.statut - 1);
+    if (d.m === 'del') { if (!confirm('Supprimer cette mission ?')) return; state.missions = state.missions.filter((x) => x !== m); }
+    saveM(); return render();
+  }
+  if (d.act === 'theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; store.set('theme', state.theme); document.documentElement.dataset.theme = state.theme; return chrome(); }
+  if (d.act === 'close') return $('#sheet').close();
+  if (d.act === 'copyfiche') return copier(fiche(A.get(d.id), $('#dem').value));
+  if (d.act === 'addmission') {
+    const a = A.get(d.id), dem = $('#dem').value.trim();
+    if (!dem) { $('#dem').focus(); return toast('Écrivez d’abord votre demande'); }
+    state.missions.unshift({ id: Date.now().toString(36), agent: a.id, demande: dem, statut: 0, date: new Date().toLocaleDateString('fr-FR'), projet: state.projet.nom, ctx: { ...state.projet } });
+    saveM(); $('#sheet').close(); state.view = 'missions'; render(true); return toast('Mission ajoutée');
+  }
+});
+document.addEventListener('input', (ev) => {
+  const t = ev.target;
+  if (t.id === 'q') { state.q = t.value; state.chip = null; $('#chips').innerHTML = chipsHtml(); $('#res').innerHTML = resHtml(); }
+  else if (t.dataset.proj) { state.projet[t.dataset.proj] = t.value; store.set('projet', state.projet); chrome(); }
+  else if (t.id === 'dem') { $('#fiche').textContent = fiche(A.get($('#sheet').dataset.agent), t.value); }
+});
+render();
+</script>
+</body>
+</html>

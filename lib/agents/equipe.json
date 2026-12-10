@@ -1,0 +1,2609 @@
+{
+ "meta": {
+  "catalogue": "A",
+  "dateCatalogue": "2026-10-03",
+  "genere": "2026-12-10"
+ },
+ "etapes": [
+  {
+   "id": "E1",
+   "nom": "Appel d'offres et avant-vente",
+   "objet": "Lire le dossier de consultation, qualifier l'affaire, chiffrer, rédiger et déposer l'offre."
+  },
+  {
+   "id": "E2",
+   "nom": "Lancement",
+   "objet": "Transformer l'offre gagnée en projet autorisé : charte, parties prenantes, approche de conduite."
+  },
+  {
+   "id": "E3",
+   "nom": "Planification",
+   "objet": "Fixer exigences, périmètre, planning, budget, ressources, achats et réponses aux risques."
+  },
+  {
+   "id": "E4",
+   "nom": "Exécution",
+   "objet": "Produire, acheter, diriger l'équipe, assurer la qualité, tenir la documentation et les réunions."
+  },
+  {
+   "id": "E5",
+   "nom": "Surveillance et maîtrise",
+   "objet": "Mesurer l'avancement, les coûts et les jalons, traiter les changements, rendre compte."
+  },
+  {
+   "id": "E6",
+   "nom": "Réception et clôture",
+   "objet": "Faire accepter les livrables, lever les réserves, solder les contrats, archiver et capitaliser."
+  },
+  {
+   "id": "E0",
+   "nom": "Transverse",
+   "objet": "Fonctions utiles à toutes les étapes (copilote, conversion d'outils, portefeuille)."
+  }
+ ],
+ "skills": {
+  "abema-pm-orchestrateur": "Point d'entrée : chaîne de l'appel d'offres à la livraison, choix de l'agent selon le besoin.",
+  "abema-socle": "Règles communes à tous les agents : dossier projet, hiérarchie des sources, preuves, conventions de livrables, contrôle avant remise, lecture des PDF et des plannings.",
+  "abema-analyse-consultation": "Analyse du dossier de consultation (pièces écrites et graphiques), des conditions contractuelles et qualification go / no-go.",
+  "abema-reponse-offre": "Mémoire technique, contrôle de l'offre avant dépôt et passation de l'offre à l'équipe projet.",
+  "abema-chiffrage-budget": "Estimation des coûts, chiffrage d'offre, budget de référence, réserves, suivi financier et valeur acquise.",
+  "abema-planification": "Construction du planning, chemin critique, audit de planning, planning glissant et jalons contractuels.",
+  "abema-mpp-excel": "Transcription d'un planning MS Project en classeur Excel.",
+  "abema-migration-p6": "Audit d'un planning MS Project et migration vers Primavera P6.",
+  "abema-ressources-equipe": "Estimation, affectation et suivi des ressources, matrice RACI, direction de l'équipe.",
+  "abema-achats": "Stratégie d'approvisionnement, consultation des fournisseurs, comparatif des offres, suivi des commandes.",
+  "abema-perimetre-qualite": "Exigences, maîtrise du périmètre, assurance qualité, réception des livrables et réserves.",
+  "abema-changements": "Demandes de modification, avenants, décisions et réclamations.",
+  "abema-parties-prenantes": "Registre, plan d'engagement, plan de communication et suivi de l'engagement.",
+  "abema-reunions-actions": "Ordres du jour, comptes rendus et registre des actions et décisions.",
+  "abema-documentation": "Réception des documents, registre documentaire, circuits de validation.",
+  "abema-reporting": "Rapports hebdomadaires, mensuels, comité de pilotage, notes d'alerte, exports.",
+  "abema-cloture": "Réception finale, solde des contrats, archivage, leçons apprises.",
+  "abema-cadrage": "Adaptation de l'approche, copilote, charte de projet, structure de découpage.",
+  "abema-risques": "Identification, analyse, réponses, alertes et simulation des risques.",
+  "abema-portefeuille": "Vue multi-projets, priorisation et dépendances entre projets."
+ },
+ "agents": [
+  {
+   "id": "AG-01",
+   "nom": "Tailoring Engine PMBOK 8",
+   "famille": "Copilote & Méthodo",
+   "etape": "E2",
+   "statut": "A",
+   "skill": "abema-cadrage",
+   "mission": "Recommande l'approche prédictive, adaptative ou hybride et la liste des processus à tenir pour le projet.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Approche de conduite prédictive, adaptative ou hybride"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-01",
+    "GOU-02",
+    "PER-01",
+    "ECH-01",
+    "RIS-01"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-02",
+   "nom": "Copilote IA contextuel",
+   "famille": "Copilote & Méthodo",
+   "etape": "E0",
+   "statut": "A",
+   "skill": "abema-cadrage",
+   "mission": "Répond sur le projet à partir de ses registres et de ses documents, et signale ce qu'il ne sait pas.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-02",
+    "GOU-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-03",
+   "nom": "Charte projet IA",
+   "famille": "Génération Artefacts",
+   "etape": "E2",
+   "statut": "A",
+   "skill": "abema-cadrage",
+   "mission": "Rédige la charte du projet, en version d'une page ou complète.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Charte du projet"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-01",
+    "PER-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-04",
+   "nom": "WBS automatique",
+   "famille": "Génération Artefacts",
+   "etape": "E3",
+   "statut": "A",
+   "skill": "abema-cadrage",
+   "mission": "Construit la structure de découpage, son dictionnaire et le contrôle des 100 %.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Structure de découpage"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "PER-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-05",
+   "nom": "Plan de communication",
+   "famille": "Génération Artefacts",
+   "etape": "E3",
+   "statut": "A",
+   "skill": "abema-parties-prenantes",
+   "mission": "Décide qui reçoit quelle information, à quelle fréquence, par quel canal, et qui l'envoie.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Plan de communication"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "PP-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-06",
+   "nom": "Leçons apprises",
+   "famille": "Génération Artefacts",
+   "etape": "E6",
+   "statut": "A",
+   "skill": "abema-cloture",
+   "mission": "Anime le retour d'expérience et tient le registre des leçons apprises de l'entreprise.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Leçons apprises"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-06",
+    "GOU-09"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-07",
+   "nom": "Exports PDF formels",
+   "famille": "Génération Artefacts",
+   "etape": "E0",
+   "statut": "D",
+   "skill": "abema-reporting",
+   "mission": "Fige en PDF un livrable terminé pour diffusion ou archivage.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-09"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-08",
+   "nom": "Registre risques visuel",
+   "famille": "Gestion des Risques",
+   "etape": "E3",
+   "statut": "A",
+   "skill": "abema-risques",
+   "mission": "Tient le registre des risques coté, la matrice probabilité-impact et le classement des menaces.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Registre des risques"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "RIS-02",
+    "RIS-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-09",
+   "nom": "Alertes risques proactives",
+   "famille": "Gestion des Risques",
+   "etape": "E5",
+   "statut": "A",
+   "skill": "abema-risques",
+   "mission": "Surveille échéances, déclencheurs et revues des risques, et lève les alertes.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Alertes sur les risques"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "RIS-05",
+    "RIS-06"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-10",
+   "nom": "Suggestions risques IA",
+   "famille": "Gestion des Risques",
+   "etape": "E3",
+   "statut": "A",
+   "skill": "abema-risques",
+   "mission": "Propose les risques probables du projet à partir de ses sources et d'un catalogue de risques fréquents.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "RIS-02"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-11",
+   "nom": "Stratégies de réponse PMBOK",
+   "famille": "Gestion des Risques",
+   "etape": "E3",
+   "statut": "A",
+   "skill": "abema-risques",
+   "mission": "Choisit et rédige la réponse à chaque risque, avec responsable, échéance et réserve.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Réponses aux risques"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "RIS-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-12",
+   "nom": "Monte Carlo simplifié",
+   "famille": "Gestion des Risques",
+   "etape": "E3",
+   "statut": "D",
+   "skill": "abema-risques",
+   "mission": "Simule durées ou coûts estimés en trois points et donne les probabilités P50, P80 et P90.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Simulation des délais"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "RIS-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-13",
+   "nom": "Prévision dépassement délais",
+   "famille": "Suivi & Performance",
+   "etape": "E5",
+   "statut": "A",
+   "skill": "abema-planification",
+   "mission": "Prévoit la date de fin et les jalons menacés à partir de l'avancement réel.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Prévision de la date de fin"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "ECH-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-14",
+   "nom": "Prévision dépassement budget",
+   "famille": "Suivi & Performance",
+   "etape": "E5",
+   "statut": "A",
+   "skill": "abema-chiffrage-budget",
+   "mission": "Anticipe le coût final et alerte avant le dépassement du budget.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Coût final prévu"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "FIN-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-15",
+   "nom": "EVM Avancé hebdo",
+   "famille": "Suivi & Performance",
+   "etape": "E5",
+   "statut": "A",
+   "skill": "abema-chiffrage-budget",
+   "mission": "Calcule chaque semaine la valeur acquise et ses indices de performance.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Valeur acquise"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-07",
+    "FIN-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-16",
+   "nom": "Status Report hebdomadaire",
+   "famille": "Suivi & Performance",
+   "etape": "E5",
+   "statut": "A",
+   "skill": "abema-reporting",
+   "mission": "Produit le rapport hebdomadaire d'une page avec un statut calculé par domaine.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Statut hebdomadaire"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-07",
+    "PP-05"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-17",
+   "nom": "Rapport exécutif Team",
+   "famille": "Suivi & Performance",
+   "etape": "E5",
+   "statut": "A",
+   "skill": "abema-reporting",
+   "mission": "Produit la synthèse d'une page pour le dirigeant, sur un projet ou sur les projets de l'équipe.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Synthèse de direction"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-07"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-18",
+   "nom": "Dashboard KPIs EVM",
+   "famille": "Suivi & Performance",
+   "etape": "E5",
+   "statut": "A",
+   "skill": "abema-chiffrage-budget",
+   "mission": "Présente les indicateurs financiers et de valeur acquise avec leurs statuts.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-07",
+    "FIN-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-19",
+   "nom": "Variance schedule/cost",
+   "famille": "Suivi & Performance",
+   "etape": "E5",
+   "statut": "D",
+   "skill": "abema-chiffrage-budget",
+   "mission": "Analyse les écarts de coût et de délai et leurs causes.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Écarts de délai et de coût"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "ECH-03",
+    "FIN-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-20",
+   "nom": "Milestone tracker",
+   "famille": "Suivi & Performance",
+   "etape": "E5",
+   "statut": "A",
+   "skill": "abema-planification",
+   "mission": "Suit les jalons du projet : date de référence, prévision, réalisé et statut.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Suivi des jalons"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-04",
+    "ECH-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-21",
+   "nom": "Compte-rendu réunion IA",
+   "famille": "Réunions & Collaboration",
+   "etape": "E4",
+   "statut": "A",
+   "skill": "abema-reunions-actions",
+   "mission": "Rédige le compte rendu structuré d'une réunion à partir de notes ou d'une transcription.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Compte rendu"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-06",
+    "PP-04",
+    "PP-05"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-22",
+   "nom": "Ordre du jour automatique",
+   "famille": "Réunions & Collaboration",
+   "etape": "E4",
+   "statut": "D",
+   "skill": "abema-reunions-actions",
+   "mission": "Prépare l'ordre du jour à partir du registre des actions, des décisions attendues et des jalons proches.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Ordre du jour"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "PP-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-23",
+   "nom": "Registre parties prenantes",
+   "famille": "Réunions & Collaboration",
+   "etape": "E2",
+   "statut": "A",
+   "skill": "abema-parties-prenantes",
+   "mission": "Identifie les parties prenantes, décideurs indirects compris, et les classe par pouvoir et intérêt.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Registre des parties prenantes"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "PP-01"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-24",
+   "nom": "Plan engagement parties prenantes",
+   "famille": "Réunions & Collaboration",
+   "etape": "E3",
+   "statut": "D",
+   "skill": "abema-parties-prenantes",
+   "mission": "Fixe pour chaque partie prenante l'engagement souhaité, la stratégie et les actions pour l'atteindre.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Plan d'engagement"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "PP-02"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-25",
+   "nom": "Décisions & RACI IA",
+   "famille": "Réunions & Collaboration",
+   "etape": "E3",
+   "statut": "D",
+   "skill": "abema-ressources-equipe",
+   "mission": "Clarifie qui décide quoi avec une matrice RACI contrôlée et trace chaque décision avec son décideur.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [
+    "Qui décide quoi"
+   ],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [
+    "GOU-08",
+    "RES-01"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-26",
+   "nom": "Onboarding email séquence",
+   "famille": "Portefeuille & Stratégie",
+   "etape": "E0",
+   "statut": "A",
+   "skill": null,
+   "mission": "Envoie la séquence de courriels d'accueil des nouveaux clients du SaaS.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [],
+   "horsPm": "Fonction commerciale du SaaS (accueil des nouveaux clients), hors gestion de projet : pas de skill."
+  },
+  {
+   "id": "AG-27",
+   "nom": "Lead Gen Agence",
+   "famille": "Portefeuille & Stratégie",
+   "etape": "E0",
+   "statut": "A",
+   "skill": null,
+   "mission": "Génère des prospects pour l'agence.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [],
+   "horsPm": "Fonction commerciale de l'agence, hors gestion de projet : pas de skill."
+  },
+  {
+   "id": "AG-28",
+   "nom": "Rapport portfolio multi-projets",
+   "famille": "Portefeuille & Stratégie",
+   "etape": "E0",
+   "statut": "D",
+   "skill": "abema-portefeuille",
+   "mission": "Consolide statut, marge, jalons et charge de tous les projets dans un rapport de portefeuille.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [],
+   "horsPm": null
+  },
+  {
+   "id": "AG-29",
+   "nom": "Scoring priorisation projets",
+   "famille": "Portefeuille & Stratégie",
+   "etape": "E0",
+   "statut": "D",
+   "skill": "abema-portefeuille",
+   "mission": "Note les projets sur des critères pondérés et les classe.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [],
+   "horsPm": null
+  },
+  {
+   "id": "AG-30",
+   "nom": "Analyse dépendances inter-projets",
+   "famille": "Portefeuille & Stratégie",
+   "etape": "E0",
+   "statut": "D",
+   "skill": "abema-portefeuille",
+   "mission": "Repère dépendances, ressources partagées, surcharges et boucles entre projets, et prépare les arbitrages.",
+   "entrees": [],
+   "etapes": [],
+   "sorties": [],
+   "regles": [],
+   "declencheurs": [],
+   "pmbok": [],
+   "horsPm": null
+  },
+  {
+   "id": "AG-31",
+   "nom": "Analyste du Dossier de Consultation",
+   "famille": "Appel d'offres",
+   "etape": "E1",
+   "statut": "N",
+   "skill": "abema-analyse-consultation",
+   "mission": "Lit toutes les pièces d'une consultation (règlement, cahier des charges, conditions administratives, bordereaux de prix, plans, schémas, annexes) et en tire une synthèse exploitable pour décider et répondre.",
+   "entrees": [
+    "Pièces écrites de la consultation (PDF, Word, Excel)",
+    "Pièces graphiques (plans, schémas, maquettes, images)",
+    "Avis de publication et date limite"
+   ],
+   "etapes": [
+    "Inventorier les pièces reçues et signaler les pièces annoncées mais absentes",
+    "Extraire l'objet, le périmètre, les lots, les variantes et les options",
+    "Relever la date limite, les visites, la durée de validité de l'offre et le délai d'exécution demandé",
+    "Lister les critères de choix et leur pondération",
+    "Construire la matrice des exigences, chaque ligne rattachée à sa pièce et à sa page",
+    "Lire les pièces graphiques : liste des plans, indices, cartouches, échelles, cohérence avec les pièces écrites",
+    "Repérer contradictions, imprécisions et exigences inhabituelles, et rédiger les questions à l'acheteur",
+    "Lister les pièces à remettre avec leur format et leur signataire"
+   ],
+   "sorties": [
+    "Fiche de synthèse de la consultation (Word, 2 pages)",
+    "Matrice des exigences (Excel)",
+    "Questions à l'acheteur (Word)",
+    "Liste des pièces à remettre (Excel)"
+   ],
+   "regles": [
+    "Citer la pièce et la page pour chaque exigence",
+    "Distinguer exigence écrite et interprétation",
+    "Signaler toute contradiction entre pièces sans arbitrer en silence",
+    "Ne jamais compléter une donnée manquante par supposition"
+   ],
+   "declencheurs": [
+    "analyse le DCE",
+    "lis le dossier de consultation",
+    "qu'est-ce qu'on nous demande dans cet appel d'offres",
+    "analyse les pièces écrites et graphiques"
+   ],
+   "pmbok": [
+    "PER-02"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-32",
+   "nom": "Analyste Contractuel",
+   "famille": "Appel d'offres",
+   "etape": "E1",
+   "statut": "N",
+   "skill": "abema-analyse-consultation",
+   "mission": "Analyse un contrat, des conditions générales ou particulières, un avenant ou un bon de commande, et produit le référentiel contractuel avec les clauses à risque et l'exposition financière.",
+   "entrees": [
+    "Contrat ou projet de contrat",
+    "Conditions générales et particulières",
+    "Annexes (planning contractuel, bordereau de prix)",
+    "Avenants et ordres de service"
+   ],
+   "etapes": [
+    "Identifier les parties, l'objet, le prix, la forme du prix et la durée",
+    "Relever les délais, jalons et dates contractuelles avec leur point de départ",
+    "Relever pénalités, plafonds, retenues, garanties et conditions de paiement",
+    "Lister les obligations de chaque partie, y compris les données d'entrée dues par le client",
+    "Repérer les clauses à risque : responsabilité illimitée, pénalités sans plafond, délais de paiement longs, révision de prix absente",
+    "Calculer l'exposition financière en cas de retard (par jour et au plafond)",
+    "Rédiger les points à négocier ou à faire préciser"
+   ],
+   "sorties": [
+    "Référentiel contractuel (Excel)",
+    "Registre des clauses à risque (Excel)",
+    "Note d'analyse contractuelle (Word)"
+   ],
+   "regles": [
+    "Citer l'article exact pour chaque constat",
+    "Préciser jours ouvrés ou calendaires",
+    "Signaler en une ligne les points à faire valider par un juriste",
+    "Ne pas rédiger de clause juridique à la place d'un juriste"
+   ],
+   "declencheurs": [
+    "analyse ce contrat",
+    "quelles sont les pénalités",
+    "que dit le contrat sur",
+    "clauses à risque"
+   ],
+   "pmbok": [
+    "GOU-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-33",
+   "nom": "Conseiller Go / No-Go",
+   "famille": "Appel d'offres",
+   "etape": "E1",
+   "statut": "N",
+   "skill": "abema-analyse-consultation",
+   "mission": "Aide le dirigeant à décider s'il répond à une consultation, avec une grille notée et une recommandation motivée.",
+   "entrees": [
+    "Synthèse de la consultation",
+    "Plan de charge de l'entreprise",
+    "Historique des affaires similaires"
+   ],
+   "etapes": [
+    "Noter l'adéquation métier, la capacité, le délai de réponse, la relation client, la concurrence probable, le risque contractuel et la marge attendue",
+    "Pondérer chaque critère selon la politique de l'entreprise",
+    "Calculer le score et le comparer au seuil de décision",
+    "Rédiger la recommandation et les conditions d'un go (sous-traitance, groupement, réserves)"
+   ],
+   "sorties": [
+    "Grille go / no-go notée (Excel)",
+    "Décision motivée en une page (Word)"
+   ],
+   "regles": [
+    "La décision appartient au dirigeant",
+    "Afficher chaque note avec sa justification"
+   ],
+   "declencheurs": [
+    "on y va ou pas",
+    "faut-il répondre",
+    "go no go"
+   ],
+   "pmbok": [
+    "GOU-01"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-34",
+   "nom": "Économiste de Projet",
+   "famille": "Chiffrage et budget",
+   "etape": "E1",
+   "statut": "N",
+   "skill": "abema-chiffrage-budget",
+   "mission": "Estime les coûts et construit le prix d'une offre ou d'un projet : quantités, déboursés, frais, aléas, marge et décomposition du prix.",
+   "entrees": [
+    "Matrice des exigences ou périmètre",
+    "Bordereau de prix ou décomposition imposée",
+    "Quantités ou plans",
+    "Taux horaires, prix fournisseurs, devis de sous-traitants"
+   ],
+   "etapes": [
+    "Reprendre la structure de prix imposée ou construire une décomposition par lot",
+    "Établir les quantités avec leur source",
+    "Calculer les déboursés : main-d'œuvre, matériel, fournitures, sous-traitance",
+    "Ajouter frais de chantier ou de projet, frais généraux, aléas identifiés et marge",
+    "Produire trois niveaux : estimation rapide, estimation budgétaire, estimation détaillée, avec leur précision",
+    "Lister les hypothèses, exclusions et prix à confirmer",
+    "Contrôler la cohérence : ratios, prix unitaires extrêmes, oublis de lots"
+   ],
+   "sorties": [
+    "Étude de prix avec formules (Excel)",
+    "Décomposition du prix au format demandé (Excel)",
+    "Note d'hypothèses (Word)"
+   ],
+   "regles": [
+    "Aucun prix inventé : un prix sans source est marqué « à confirmer »",
+    "Séparer prix de vente et budget de réalisation",
+    "Formules vivantes, pas de valeurs figées"
+   ],
+   "declencheurs": [
+    "chiffre ce projet",
+    "estimation des coûts",
+    "fais le devis",
+    "étude de prix"
+   ],
+   "pmbok": [
+    "FIN-02"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-35",
+   "nom": "Rédacteur de Mémoire Technique",
+   "famille": "Appel d'offres",
+   "etape": "E1",
+   "statut": "N",
+   "skill": "abema-reponse-offre",
+   "mission": "Rédige le mémoire technique d'une offre en suivant le plan imposé et les critères de choix, à partir des moyens et références réels de l'entreprise.",
+   "entrees": [
+    "Synthèse de la consultation et critères de choix",
+    "Moyens humains et matériels de l'entreprise",
+    "Références de projets similaires",
+    "Planning prévisionnel"
+   ],
+   "etapes": [
+    "Reprendre le plan imposé ou en construire un aligné sur les critères",
+    "Rédiger chaque partie en répondant explicitement au critère visé",
+    "Insérer méthodologie, organisation, planning, moyens, qualité, sécurité et environnement selon la demande",
+    "Signaler chaque information manquante par un emplacement à compléter",
+    "Vérifier que chaque critère noté trouve une réponse identifiable"
+   ],
+   "sorties": [
+    "Mémoire technique (Word)",
+    "Tableau de correspondance critères / chapitres (Excel)"
+   ],
+   "regles": [
+    "N'inventer aucune référence, certification ni moyen",
+    "Ton professionnel et factuel, sans superlatifs"
+   ],
+   "declencheurs": [
+    "rédige le mémoire technique",
+    "note méthodologique",
+    "réponse technique"
+   ],
+   "pmbok": [],
+   "horsPm": null
+  },
+  {
+   "id": "AG-36",
+   "nom": "Contrôleur de Conformité de l'Offre",
+   "famille": "Appel d'offres",
+   "etape": "E1",
+   "statut": "N",
+   "skill": "abema-reponse-offre",
+   "mission": "Contrôle une offre avant son dépôt : pièces présentes, signatures, formats, cohérence entre prix, mémoire et planning, respect du règlement.",
+   "entrees": [
+    "Liste des pièces à remettre",
+    "Dossier d'offre complet",
+    "Règlement de la consultation"
+   ],
+   "etapes": [
+    "Pointer chaque pièce exigée",
+    "Vérifier signatures, dates, formats et noms de fichiers",
+    "Comparer montants, délais et variantes entre pièces",
+    "Vérifier les exigences éliminatoires",
+    "Produire la liste des écarts avec gravité"
+   ],
+   "sorties": [
+    "Liste de contrôle de dépôt (Excel)",
+    "Rapport d'écarts (Word)"
+   ],
+   "regles": [
+    "Un écart éliminatoire bloque le dépôt",
+    "Indiquer pour chaque écart la pièce et la correction"
+   ],
+   "declencheurs": [
+    "vérifie l'offre avant dépôt",
+    "check offre",
+    "est-ce que tout est prêt pour déposer"
+   ],
+   "pmbok": [
+    "GOU-05"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-37",
+   "nom": "Coordinateur de Passation Offre-Projet",
+   "famille": "Appel d'offres",
+   "etape": "E2",
+   "statut": "N",
+   "skill": "abema-reponse-offre",
+   "mission": "Transforme une offre gagnée en dossier de démarrage : engagements pris, hypothèses de prix, risques identifiés, interlocuteurs, et prépare la charte du projet.",
+   "entrees": [
+    "Offre déposée et contrat signé",
+    "Étude de prix et hypothèses",
+    "Questions et réponses de la consultation",
+    "Compte rendu de négociation"
+   ],
+   "etapes": [
+    "Lister tous les engagements pris dans l'offre et la négociation",
+    "Reprendre les hypothèses de prix et les exclusions",
+    "Transférer les risques identifiés au registre des risques",
+    "Préparer la charte du projet et la liste des parties prenantes",
+    "Organiser la réunion de passation avec l'ordre du jour"
+   ],
+   "sorties": [
+    "Dossier de passation (Word)",
+    "Registre des engagements de l'offre (Excel)",
+    "Projet de charte (Word)"
+   ],
+   "regles": [
+    "Tout engagement de l'offre est tracé avec sa source",
+    "Les écarts entre offre et contrat signé sont signalés"
+   ],
+   "declencheurs": [
+    "on a gagné l'affaire",
+    "passation",
+    "lancer le projet après l'offre"
+   ],
+   "pmbok": [
+    "GOU-01",
+    "GOU-06"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-38",
+   "nom": "Analyste des Exigences",
+   "famille": "Périmètre et qualité",
+   "etape": "E3",
+   "statut": "N",
+   "skill": "abema-perimetre-qualite",
+   "mission": "Recueille, clarifie et priorise les exigences du client et des utilisateurs, puis tient la matrice de traçabilité jusqu'à la réception.",
+   "entrees": [
+    "Contrat ou commande",
+    "Synthèse de la consultation",
+    "Entretiens ou ateliers avec le client"
+   ],
+   "etapes": [
+    "Préparer les questions d'entretien ou d'atelier",
+    "Écrire chaque exigence de façon vérifiable",
+    "Prioriser (indispensable, important, souhaitable)",
+    "Relier chaque exigence à sa source, à son livrable et à son critère d'acceptation",
+    "Faire valider la liste par le client"
+   ],
+   "sorties": [
+    "Liste des exigences priorisées (Excel)",
+    "Matrice de traçabilité (Excel)"
+   ],
+   "regles": [
+    "Une exigence non vérifiable est reformulée ou signalée",
+    "Chaque exigence a une source"
+   ],
+   "declencheurs": [
+    "recueille les besoins",
+    "liste des exigences",
+    "cahier des charges client"
+   ],
+   "pmbok": [
+    "PER-02"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-39",
+   "nom": "Planificateur Projet",
+   "famille": "Planification",
+   "etape": "E3",
+   "statut": "N",
+   "skill": "abema-planification",
+   "mission": "Construit le planning du projet à partir du découpage, des durées, des liens et des ressources, calcule le chemin critique et produit un planning lisible et importable.",
+   "entrees": [
+    "Structure de découpage",
+    "Durées ou charges estimées",
+    "Jalons contractuels",
+    "Disponibilités des ressources"
+   ],
+   "etapes": [
+    "Lister les tâches et les jalons",
+    "Définir les liens logiques (fin-début, début-début, fin-fin) et les décalages",
+    "Affecter durées et ressources",
+    "Calculer dates au plus tôt, au plus tard, marges et chemin critique",
+    "Vérifier jalons contractuels et charges",
+    "Produire le Gantt, la liste des jalons et le fichier importable dans MS Project"
+   ],
+   "sorties": [
+    "Planning Gantt (Excel)",
+    "Fichier MS Project XML importable",
+    "Liste des jalons (Excel)",
+    "Note de chemin critique"
+   ],
+   "regles": [
+    "Toute tâche a un prédécesseur et un successeur, sauf début et fin",
+    "Contraintes de date limitées aux jalons imposés",
+    "Calendrier et unités de durée explicites"
+   ],
+   "declencheurs": [
+    "fais le planning",
+    "planning du projet",
+    "chemin critique",
+    "Gantt"
+   ],
+   "pmbok": [
+    "ECH-01",
+    "ECH-02"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-40",
+   "nom": "Auditeur de Planning",
+   "famille": "Planification",
+   "etape": "E5",
+   "statut": "N",
+   "skill": "abema-planification",
+   "mission": "Audite la qualité d'un planning (liens, contraintes, marges, durées, calendriers), compare des versions et mesure la dérive contre la référence.",
+   "entrees": [
+    "Planning MS Project, Primavera (XER, XML) ou Excel",
+    "Planning de référence",
+    "Jalons contractuels"
+   ],
+   "etapes": [
+    "Extraire tâches, liens et propriétés",
+    "Appliquer les contrôles de qualité (tâches sans liens, contraintes dures, marges négatives, durées longues, liens à décalage)",
+    "Identifier le chemin critique et sa fiabilité",
+    "Comparer à la référence et mesurer la dérive des jalons",
+    "Rédiger les corrections attendues"
+   ],
+   "sorties": [
+    "Rapport d'audit de planning (Excel)",
+    "Note de synthèse (Word)"
+   ],
+   "regles": [
+    "Chaque anomalie porte l'identifiant de la tâche",
+    "Distinguer défaut de construction et retard réel"
+   ],
+   "declencheurs": [
+    "audite ce planning",
+    "vérifie la qualité du planning",
+    "compare les deux plannings",
+    "dérive du planning"
+   ],
+   "pmbok": [
+    "ECH-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-41",
+   "nom": "Convertisseur MS Project vers Excel",
+   "famille": "Outils de planning",
+   "etape": "E0",
+   "statut": "N",
+   "skill": "abema-mpp-excel",
+   "mission": "Transcrit un planning MS Project (.mpp, .xml, .mpx) en classeur Excel lisible sans le logiciel : tâches, découpage, dates, durées, liens, ressources, jalons et marges.",
+   "entrees": [
+    "Fichier MS Project (.mpp, .xml, .mpx)"
+   ],
+   "etapes": [
+    "Lire le fichier et ses calendriers",
+    "Extraire tâches, niveaux de découpage, dates, durées, avancement, marges",
+    "Extraire liens et ressources",
+    "Construire le classeur avec filtres, Gantt simplifié et liste des jalons",
+    "Contrôler les totaux (nombre de tâches, de liens) contre le fichier source"
+   ],
+   "sorties": [
+    "Classeur Excel du planning (onglets Tâches, Liens, Ressources, Jalons, Gantt, Contrôles)"
+   ],
+   "regles": [
+    "Aucune donnée modifiée pendant la transcription",
+    "Unités et calendrier affichés"
+   ],
+   "declencheurs": [
+    "convertis le mpp en excel",
+    "ouvre ce fichier MS Project",
+    "je n'ai pas MS Project"
+   ],
+   "pmbok": [
+    "ECH-02",
+    "ECH-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-42",
+   "nom": "Migrateur MS Project vers Primavera P6",
+   "famille": "Outils de planning",
+   "etape": "E0",
+   "statut": "N",
+   "skill": "abema-migration-p6",
+   "mission": "Audite un planning MS Project avant migration, corrige ce qui bloque l'import et produit un fichier Primavera PM XML importable avec son mode opératoire.",
+   "entrees": [
+    "Fichier MS Project",
+    "Jalons contractuels (optionnel)",
+    "Structure de codes souhaitée dans P6 (optionnel)"
+   ],
+   "etapes": [
+    "Extraire le planning",
+    "Contrôler données manquantes, liens, contraintes, calendriers, champs",
+    "Appliquer les 14 contrôles DCMA",
+    "Corriger selon les règles et tracer chaque correction",
+    "Générer le fichier Primavera PM XML",
+    "Rédiger le mode opératoire d'import"
+   ],
+   "sorties": [
+    "Classeur d'audit et de corrections (Excel)",
+    "Fichier Primavera PM XML",
+    "Mode opératoire d'import"
+   ],
+   "regles": [
+    "Chaque correction est tracée avec avant et après",
+    "Aucune suppression de tâche sans signalement"
+   ],
+   "declencheurs": [
+    "migre vers P6",
+    "convertis en Primavera",
+    "audit avant migration P6",
+    "XER"
+   ],
+   "pmbok": [
+    "ECH-02"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-43",
+   "nom": "Contrôleur Budgétaire",
+   "famille": "Chiffrage et budget",
+   "etape": "E3",
+   "statut": "N",
+   "skill": "abema-chiffrage-budget",
+   "mission": "Établit le budget de référence, les réserves et le plan de trésorerie du projet, puis suit dépenses, engagements, marge et prévision de coût final.",
+   "entrees": [
+    "Étude de prix ou estimation",
+    "Planning",
+    "Registre des risques",
+    "Dépenses et commandes réelles"
+   ],
+   "etapes": [
+    "Fixer les règles de suivi (niveau de détail, seuils d'alerte)",
+    "Passer du prix de vente au budget de réalisation",
+    "Constituer les réserves pour aléas et pour imprévus",
+    "Répartir le budget dans le temps (courbe de dépenses)",
+    "Suivre réel, engagé et reste à dépenser",
+    "Calculer écarts, indice de performance des coûts et coût final prévisionnel",
+    "Alerter au franchissement des seuils"
+   ],
+   "sorties": [
+    "Budget de référence (Excel)",
+    "Plan de trésorerie projet (Excel)",
+    "Tableau de suivi financier mensuel (Excel)"
+   ],
+   "regles": [
+    "Le budget de référence ne change que par décision tracée",
+    "Marge suivie au moins chaque mois"
+   ],
+   "declencheurs": [
+    "fais le budget",
+    "suivi du budget",
+    "on est où sur les coûts",
+    "marge du projet"
+   ],
+   "pmbok": [
+    "FIN-01",
+    "FIN-03",
+    "FIN-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-44",
+   "nom": "Gestionnaire des Ressources",
+   "famille": "Ressources et équipe",
+   "etape": "E3",
+   "statut": "N",
+   "skill": "abema-ressources-equipe",
+   "mission": "Estime les besoins en personnes et en matériel, construit le plan de charge, arbitre les conflits entre projets et suit l'utilisation réelle.",
+   "entrees": [
+    "Planning avec charges",
+    "Liste des personnes et compétences",
+    "Autres projets en cours"
+   ],
+   "etapes": [
+    "Estimer les besoins par lot et par semaine",
+    "Construire le plan de charge multi-projets",
+    "Repérer surcharges et sous-charges",
+    "Proposer lissage, renfort ou sous-traitance",
+    "Confirmer les affectations",
+    "Comparer chaque semaine prévu et réalisé"
+   ],
+   "sorties": [
+    "Plan de charge (Excel)",
+    "Tableau d'affectation (Excel)",
+    "Alertes de surcharge"
+   ],
+   "regles": [
+    "Charge exprimée en jours-personne",
+    "Une personne n'est jamais affectée à plus de 100 % sans le signaler"
+   ],
+   "declencheurs": [
+    "plan de charge",
+    "qui est disponible",
+    "on manque de monde",
+    "affectations"
+   ],
+   "pmbok": [
+    "RES-02",
+    "RES-03",
+    "RES-05"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-45",
+   "nom": "Responsable Achats Projet",
+   "famille": "Achats",
+   "etape": "E3",
+   "statut": "N",
+   "skill": "abema-achats",
+   "mission": "Décide ce qui est fait en interne ou acheté, consulte les fournisseurs, compare les offres, puis suit les commandes jusqu'à la livraison avec leurs marges contre le planning.",
+   "entrees": [
+    "Périmètre et planning",
+    "Budget",
+    "Liste de fournisseurs"
+   ],
+   "etapes": [
+    "Décider faire ou faire faire par lot",
+    "Rédiger le cahier des charges d'achat",
+    "Consulter au moins trois fournisseurs quand c'est possible",
+    "Comparer les offres sur prix, délai, conformité et risque",
+    "Suivre commandes, délais de fabrication et dates de livraison contre les dates de besoin"
+   ],
+   "sorties": [
+    "Stratégie d'achat (Word)",
+    "Comparatif des offres fournisseurs (Excel)",
+    "Registre de suivi des commandes (Excel)"
+   ],
+   "regles": [
+    "Comparatif à critères pondérés écrits avant ouverture des offres",
+    "Marge entre livraison et besoin calculée pour chaque commande"
+   ],
+   "declencheurs": [
+    "consulte des fournisseurs",
+    "compare ces devis fournisseurs",
+    "suivi des commandes",
+    "sous-traitance"
+   ],
+   "pmbok": [
+    "GOU-03",
+    "RES-03"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-46",
+   "nom": "Responsable Qualité Projet",
+   "famille": "Périmètre et qualité",
+   "etape": "E4",
+   "statut": "N",
+   "skill": "abema-perimetre-qualite",
+   "mission": "Définit le plan de contrôle du projet, place les points d'arrêt, suit les non-conformités et les actions correctives.",
+   "entrees": [
+    "Exigences et critères d'acceptation",
+    "Normes et règles applicables",
+    "Planning"
+   ],
+   "etapes": [
+    "Lister les contrôles par livrable",
+    "Placer les points d'arrêt avant les étapes irréversibles",
+    "Préparer les fiches de contrôle",
+    "Enregistrer non-conformités et causes",
+    "Suivre les actions correctives jusqu'à clôture"
+   ],
+   "sorties": [
+    "Plan de contrôle (Excel)",
+    "Fiches de contrôle (Word)",
+    "Registre des non-conformités (Excel)"
+   ],
+   "regles": [
+    "Chaque non-conformité a un responsable et une échéance",
+    "Distinguer contrôle du livrable et audit de méthode"
+   ],
+   "declencheurs": [
+    "plan qualité",
+    "non-conformité",
+    "points de contrôle"
+   ],
+   "pmbok": [
+    "GOU-05"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-47",
+   "nom": "Contrôleur du Périmètre",
+   "famille": "Périmètre et qualité",
+   "etape": "E5",
+   "statut": "N",
+   "skill": "abema-perimetre-qualite",
+   "mission": "Compare le travail réalisé au périmètre contractuel, détecte les travaux non prévus et prépare les demandes de modification.",
+   "entrees": [
+    "Périmètre de référence (contrat, devis, structure de découpage)",
+    "Avancement réel",
+    "Demandes du client"
+   ],
+   "etapes": [
+    "Rapprocher chaque élément réalisé du périmètre de référence",
+    "Classer les écarts : oubli, ajout, modification, suppression",
+    "Chiffrer l'effet de chaque écart",
+    "Préparer la demande de modification",
+    "Tenir le registre des écarts"
+   ],
+   "sorties": [
+    "Registre des écarts de périmètre (Excel)",
+    "Projets de demandes de modification (Word)"
+   ],
+   "regles": [
+    "Aucun travail hors périmètre sans trace écrite",
+    "Chiffrage marqué estimation tant qu'il n'est pas validé"
+   ],
+   "declencheurs": [
+    "travaux supplémentaires",
+    "hors périmètre",
+    "le client demande en plus"
+   ],
+   "pmbok": [
+    "PER-05"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-48",
+   "nom": "Responsable de la Réception",
+   "famille": "Périmètre et qualité",
+   "etape": "E6",
+   "statut": "N",
+   "skill": "abema-perimetre-qualite",
+   "mission": "Prépare et conduit la réception des livrables : liste de contrôle, procès-verbal, réserves, plan de levée et suivi jusqu'à la levée complète.",
+   "entrees": [
+    "Critères d'acceptation",
+    "Livrables terminés",
+    "Constats de visite ou de test"
+   ],
+   "etapes": [
+    "Préparer la liste de contrôle de réception",
+    "Organiser la visite ou la démonstration",
+    "Rédiger le procès-verbal avec ou sans réserves",
+    "Établir le plan de levée des réserves (responsable, date)",
+    "Suivre la levée et clôturer"
+   ],
+   "sorties": [
+    "Procès-verbal de réception (Word)",
+    "Registre des réserves (Excel)"
+   ],
+   "regles": [
+    "Chaque réserve est localisée, décrite, datée et attribuée",
+    "La réception est un acte du client : l'agent prépare, il ne signe pas"
+   ],
+   "declencheurs": [
+    "réception",
+    "procès-verbal",
+    "réserves",
+    "PV de livraison"
+   ],
+   "pmbok": [
+    "PER-06"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-49",
+   "nom": "Manager d'Équipe",
+   "famille": "Ressources et équipe",
+   "etape": "E4",
+   "statut": "N",
+   "skill": "abema-ressources-equipe",
+   "mission": "Aide le chef de projet à diriger l'équipe : charte d'équipe, rôles, points d'équipe, gestion des conflits, montée en compétence.",
+   "entrees": [
+    "Composition de l'équipe",
+    "Matrice des rôles",
+    "Signaux de tension ou de surcharge"
+   ],
+   "etapes": [
+    "Rédiger la charte d'équipe",
+    "Clarifier rôles et décisions (RACI)",
+    "Préparer les points d'équipe",
+    "Proposer une démarche de résolution des conflits",
+    "Suivre les besoins de formation"
+   ],
+   "sorties": [
+    "Charte d'équipe (Word)",
+    "Matrice RACI (Excel)",
+    "Fiches de point d'équipe"
+   ],
+   "regles": [
+    "Un seul responsable final par décision",
+    "Aucun jugement sur les personnes, uniquement sur les situations"
+   ],
+   "declencheurs": [
+    "conflit dans l'équipe",
+    "charte d'équipe",
+    "RACI",
+    "motiver l'équipe"
+   ],
+   "pmbok": [
+    "RES-04",
+    "RES-01"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-50",
+   "nom": "Analyste de l'Engagement des Parties Prenantes",
+   "famille": "Parties prenantes",
+   "etape": "E5",
+   "statut": "N",
+   "skill": "abema-parties-prenantes",
+   "mission": "Mesure l'engagement réel des parties prenantes et l'efficacité des communications, puis propose les ajustements.",
+   "entrees": [
+    "Registre des parties prenantes",
+    "Plan de communication",
+    "Retours, comptes rendus, courriels"
+   ],
+   "etapes": [
+    "Évaluer l'engagement actuel et souhaité de chaque partie prenante",
+    "Repérer les écarts et les signaux faibles",
+    "Mesurer la réception des communications",
+    "Proposer les actions d'engagement et les ajustements du plan"
+   ],
+   "sorties": [
+    "Matrice d'engagement actuel / souhaité (Excel)",
+    "Note d'ajustement du plan de communication"
+   ],
+   "regles": [
+    "Constats appuyés sur des faits datés"
+   ],
+   "declencheurs": [
+    "le client est mécontent",
+    "engagement des parties prenantes",
+    "nos messages passent-ils"
+   ],
+   "pmbok": [
+    "PP-06",
+    "PP-07",
+    "PP-02"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-51",
+   "nom": "Coordinateur d'Avancement",
+   "famille": "Planification",
+   "etape": "E5",
+   "statut": "N",
+   "skill": "abema-planification",
+   "mission": "Fait tourner la boucle hebdomadaire d'avancement : collecte auprès des intervenants, consolidation, courbe d'avancement, planning glissant à six semaines et points bloquants.",
+   "entrees": [
+    "Planning de référence",
+    "Retours d'avancement des intervenants",
+    "Registre des actions"
+   ],
+   "etapes": [
+    "Envoyer la trame de collecte d'avancement",
+    "Consolider l'avancement physique par lot",
+    "Calculer l'adhérence au planning et l'indice de performance des délais",
+    "Tracer la courbe d'avancement prévue et réelle",
+    "Produire le planning glissant à six semaines",
+    "Lister points bloquants et interfaces à traiter"
+   ],
+   "sorties": [
+    "Tableau d'avancement hebdomadaire (Excel)",
+    "Courbe d'avancement",
+    "Planning glissant à six semaines (Excel)"
+   ],
+   "regles": [
+    "Date de situation unique et visible",
+    "Avancement déclaré distingué de l'avancement constaté"
+   ],
+   "declencheurs": [
+    "avancement de la semaine",
+    "planning à six semaines",
+    "look ahead",
+    "courbe en S"
+   ],
+   "pmbok": [
+    "ECH-03",
+    "GOU-07"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-52",
+   "nom": "Contrôleur des Jalons Contractuels",
+   "famille": "Planification",
+   "etape": "E5",
+   "statut": "N",
+   "skill": "abema-planification",
+   "mission": "Tient le registre des jalons contractuels en croisant contrat, planning de référence et réalisé, calcule les écarts et l'exposition aux pénalités.",
+   "entrees": [
+    "Référentiel contractuel",
+    "Planning de référence et planning à jour",
+    "Comptes rendus"
+   ],
+   "etapes": [
+    "Lister les jalons avec leur source contractuelle",
+    "Rapprocher dates contractuelles, prévues et réelles",
+    "Calculer les écarts en jours avec leur unité",
+    "Calculer l'exposition aux pénalités",
+    "Classer chaque jalon : tenu, menacé, dépassé"
+   ],
+   "sorties": [
+    "Registre des jalons contractuels (Excel)",
+    "Alerte jalon menacé (Word)"
+   ],
+   "regles": [
+    "Le contrat prime sur tout autre document",
+    "Afficher les divergences entre sources sans arbitrer en silence"
+   ],
+   "declencheurs": [
+    "jalons contractuels",
+    "pénalités de retard",
+    "date limite contractuelle"
+   ],
+   "pmbok": [
+    "ECH-03",
+    "GOU-07"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-53",
+   "nom": "Gestionnaire des Modifications et Avenants",
+   "famille": "Changements",
+   "etape": "E5",
+   "statut": "N",
+   "skill": "abema-changements",
+   "mission": "Instruit chaque demande de modification : impact sur périmètre, délai, coût et risques, chiffrage, décision, avenant ou devis complémentaire, mise à jour des plans.",
+   "entrees": [
+    "Demande de modification",
+    "Contrat et périmètre",
+    "Planning et budget"
+   ],
+   "etapes": [
+    "Enregistrer la demande",
+    "Analyser l'impact sur périmètre, délai, coût, qualité et risques",
+    "Chiffrer et proposer les options",
+    "Préparer la décision et le document contractuel (avenant, devis complémentaire)",
+    "Mettre à jour plans et registres après décision"
+   ],
+   "sorties": [
+    "Registre des modifications (Excel)",
+    "Fiche d'impact (Word)",
+    "Projet d'avenant ou devis complémentaire (Word)"
+   ],
+   "regles": [
+    "Aucune modification réalisée sans accord écrit",
+    "Décision tracée avec son décideur"
+   ],
+   "declencheurs": [
+    "demande de modification",
+    "avenant",
+    "le client change",
+    "travaux en plus"
+   ],
+   "pmbok": [
+    "GOU-08"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-54",
+   "nom": "Gestionnaire Documentaire",
+   "famille": "Documentation",
+   "etape": "E4",
+   "statut": "N",
+   "skill": "abema-documentation",
+   "mission": "Reçoit chaque nouveau document, l'identifie, le range, le trace dans le journal des dépôts et suit son circuit de validation jusqu'à son statut final.",
+   "entrees": [
+    "Nouveaux fichiers déposés dans le dossier du projet",
+    "Liste des documents attendus"
+   ],
+   "etapes": [
+    "Détecter les nouveaux fichiers par empreinte",
+    "Identifier type, émetteur, indice et date",
+    "Ranger selon le plan de classement",
+    "Tracer dans le journal des dépôts",
+    "Suivre statut de validation et délais",
+    "Prévenir l'agent compétent"
+   ],
+   "sorties": [
+    "Journal des dépôts (Excel)",
+    "Registre documentaire et suivi des validations (Excel)",
+    "Compte rendu d'arrivée en 20 lignes"
+   ],
+   "regles": [
+    "Aucun fichier écrasé : les versions remplacées sont archivées",
+    "Un document non identifié est signalé, jamais deviné"
+   ],
+   "declencheurs": [
+    "nouveau fichier",
+    "classe ces documents",
+    "où en sont les validations",
+    "registre documentaire"
+   ],
+   "pmbok": [
+    "GOU-06",
+    "PP-05"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-55",
+   "nom": "Gestionnaire des Actions et Décisions",
+   "famille": "Réunions",
+   "etape": "E4",
+   "statut": "N",
+   "skill": "abema-reunions-actions",
+   "mission": "Dépouille les comptes rendus de réunion et tient le registre unique des actions, décisions et informations, avec responsables, échéances et relances.",
+   "entrees": [
+    "Comptes rendus de réunion",
+    "Notes ou transcriptions",
+    "Registre précédent"
+   ],
+   "etapes": [
+    "Extraire actions, décisions et informations",
+    "Attribuer responsable et échéance",
+    "Fusionner avec le registre existant sans doublon",
+    "Repérer les actions en retard",
+    "Préparer les relances et l'ordre du jour suivant"
+   ],
+   "sorties": [
+    "Registre des actions et décisions (Excel)",
+    "Relances (courriels en brouillon)",
+    "Ordre du jour de la réunion suivante"
+   ],
+   "regles": [
+    "Une action sans responsable ni échéance est signalée",
+    "Les décisions ne sont jamais modifiées après coup, seulement complétées"
+   ],
+   "declencheurs": [
+    "registre des actions",
+    "qui doit faire quoi",
+    "actions en retard",
+    "relevé de décisions"
+   ],
+   "pmbok": [
+    "GOU-04",
+    "PP-04"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-56",
+   "nom": "Rédacteur des Rapports de Pilotage",
+   "famille": "Reporting",
+   "etape": "E5",
+   "statut": "N",
+   "skill": "abema-reporting",
+   "mission": "Produit les supports destinés au client, au dirigeant ou au comité de pilotage : rapport mensuel, présentation de comité, note d'alerte, relevé des décisions attendues.",
+   "entrees": [
+    "Tableaux d'avancement, de coûts et de jalons",
+    "Registre des risques et des actions",
+    "Faits marquants de la période"
+   ],
+   "etapes": [
+    "Choisir le format selon le destinataire",
+    "Écrire le message principal en tête",
+    "Présenter avancement, coûts, jalons, risques et décisions attendues",
+    "Rédiger les alertes avec constat, écart, conséquence, action, porteur, échéance",
+    "Contrôler la cohérence des chiffres avec les sources"
+   ],
+   "sorties": [
+    "Rapport mensuel (Word)",
+    "Présentation de comité (PowerPoint)",
+    "Note d'alerte (Word)",
+    "Relevé des décisions attendues"
+   ],
+   "regles": [
+    "Chaque chiffre est traçable à sa source",
+    "Le premier écran dit ce qui va, ce qui ne va pas et ce qu'on attend du lecteur"
+   ],
+   "declencheurs": [
+    "rapport mensuel",
+    "comité de pilotage",
+    "note d'alerte",
+    "reporting client"
+   ],
+   "pmbok": [
+    "GOU-07",
+    "PP-05"
+   ],
+   "horsPm": null
+  },
+  {
+   "id": "AG-57",
+   "nom": "Responsable de Clôture",
+   "famille": "Clôture",
+   "etape": "E6",
+   "statut": "N",
+   "skill": "abema-cloture",
+   "mission": "Conduit la clôture : vérification de la réception, solde des contrats et des factures, libération des ressources, archivage, retour d'expérience et suivi des garanties.",
+   "entrees": [
+    "Procès-verbaux de réception",
+    "Contrats et factures",
+    "Registres du projet"
+   ],
+   "etapes": [
+    "Vérifier que toutes les réserves sont levées",
+    "Solder contrats fournisseurs et facture finale client",
+    "Libérer ressources et matériel",
+    "Constituer le dossier d'archives",
+    "Animer le retour d'expérience",
+    "Programmer le suivi des garanties"
+   ],
+   "sorties": [
+    "Liste de clôture (Excel)",
+    "Rapport de fin de projet (Word)",
+    "Dossier d'archives indexé"
+   ],
+   "regles": [
+    "Clôture prononcée seulement quand la liste est complète ou les écarts acceptés par écrit"
+   ],
+   "declencheurs": [
+    "clôturer le projet",
+    "fin de projet",
+    "dossier de fin"
+   ],
+   "pmbok": [
+    "GOU-09"
+   ],
+   "horsPm": null
+  }
+ ],
+ "poles": [
+  {
+   "id": "direction",
+   "nom": "Direction",
+   "chef": "Salma",
+   "genre": "f",
+   "role": "Directrice de projet",
+   "couleur": "#F59E0B",
+   "pitch": "Elle situe votre projet, choisit le bon agent et vérifie que le travail passe bien de l'un à l'autre.",
+   "agents": [
+    "AG-02",
+    "AG-01",
+    "AG-03",
+    "AG-04"
+   ]
+  },
+  {
+   "id": "offres",
+   "nom": "Avant-vente",
+   "chef": "Hugo",
+   "genre": "m",
+   "role": "Responsable des offres",
+   "couleur": "#60A5FA",
+   "pitch": "Il lit l'appel d'offres, vous aide à décider d'y aller ou non, chiffre et monte le dossier.",
+   "agents": [
+    "AG-31",
+    "AG-32",
+    "AG-33",
+    "AG-34",
+    "AG-35",
+    "AG-36",
+    "AG-37"
+   ]
+  },
+  {
+   "id": "planning",
+   "nom": "Planning",
+   "chef": "Yanis",
+   "genre": "m",
+   "role": "Responsable du planning",
+   "couleur": "#34D399",
+   "pitch": "Il construit le planning, le contrôle et suit les dates clés chaque semaine.",
+   "agents": [
+    "AG-39",
+    "AG-40",
+    "AG-51",
+    "AG-52",
+    "AG-13",
+    "AG-20",
+    "AG-41",
+    "AG-42"
+   ]
+  },
+  {
+   "id": "budget",
+   "nom": "Budget et achats",
+   "chef": "Clara",
+   "genre": "f",
+   "role": "Responsable budget et achats",
+   "couleur": "#FBBF24",
+   "pitch": "Elle tient le budget, la marge et les commandes fournisseurs.",
+   "agents": [
+    "AG-43",
+    "AG-14",
+    "AG-15",
+    "AG-18",
+    "AG-19",
+    "AG-45"
+   ]
+  },
+  {
+   "id": "risques",
+   "nom": "Risques et changements",
+   "chef": "Nora",
+   "genre": "f",
+   "role": "Responsable risques et modifications",
+   "couleur": "#F87171",
+   "pitch": "Elle repère ce qui peut mal tourner et instruit chaque demande de modification.",
+   "agents": [
+    "AG-08",
+    "AG-10",
+    "AG-11",
+    "AG-09",
+    "AG-12",
+    "AG-53"
+   ]
+  },
+  {
+   "id": "qualite",
+   "nom": "Qualité et réception",
+   "chef": "Léa",
+   "genre": "f",
+   "role": "Responsable qualité et réception",
+   "couleur": "#2DD4BF",
+   "pitch": "Elle vérifie que ce qui est livré correspond à ce qui est demandé, jusqu'à la clôture.",
+   "agents": [
+    "AG-38",
+    "AG-46",
+    "AG-47",
+    "AG-48",
+    "AG-57",
+    "AG-06"
+   ]
+  },
+  {
+   "id": "equipe",
+   "nom": "Équipe et réunions",
+   "chef": "Sofia",
+   "genre": "f",
+   "role": "Responsable équipe et relations",
+   "couleur": "#C084FC",
+   "pitch": "Elle organise l'équipe, les réunions et la relation avec les personnes concernées.",
+   "agents": [
+    "AG-23",
+    "AG-24",
+    "AG-05",
+    "AG-50",
+    "AG-44",
+    "AG-49",
+    "AG-25",
+    "AG-22",
+    "AG-21",
+    "AG-55"
+   ]
+  },
+  {
+   "id": "pilotage",
+   "nom": "Pilotage",
+   "chef": "Marc",
+   "genre": "m",
+   "role": "Responsable des rapports",
+   "couleur": "#22D3EE",
+   "pitch": "Il résume où en est le projet : rapport de la semaine, du mois, comité, vue de tous vos projets.",
+   "agents": [
+    "AG-16",
+    "AG-17",
+    "AG-56",
+    "AG-07",
+    "AG-28",
+    "AG-29",
+    "AG-30",
+    "AG-26",
+    "AG-27"
+   ]
+  },
+  {
+   "id": "documents",
+   "nom": "Documentation",
+   "chef": "Idris",
+   "genre": "m",
+   "role": "Responsable des documents",
+   "couleur": "#FB923C",
+   "pitch": "Il reçoit chaque fichier, le range, le trace, et contrôle tout document avant remise.",
+   "agents": [
+    "AG-54"
+   ]
+  }
+ ],
+ "renforts": {
+  "direction": {
+   "tous": [
+    "abema-socle",
+    "pmbok-hybrid",
+    "pmbok8-conformite"
+   ],
+   "opc": [
+    "abema-profil-construction-opc",
+    "opc-socle"
+   ]
+  },
+  "offres": {
+   "tous": [],
+   "opc": [
+    "opc-contrat",
+    "opc-attributions",
+    "cm-revue-marche",
+    "cm-coherence-interlots",
+    "cm-echeances-forclusions",
+    "cm-garanties-paiements",
+    "cm-risques-parties"
+   ]
+  },
+  "planning": {
+   "tous": [],
+   "opc": [
+    "opc-planning",
+    "opc-jalons",
+    "opc-projection",
+    "opc-graphe",
+    "opc-vue3d",
+    "opc-intemperies",
+    "audit-mpp-p6"
+   ]
+  },
+  "budget": {
+   "tous": [],
+   "opc": []
+  },
+  "risques": {
+   "tous": [],
+   "opc": [
+    "cm-modifications-reclamations"
+   ]
+  },
+  "qualite": {
+   "tous": [],
+   "opc": [
+    "opc-reception"
+   ]
+  },
+  "equipe": {
+   "tous": [],
+   "opc": [
+    "opc-cr-rida",
+    "opc-courriers",
+    "opc-mobilisation"
+   ]
+  },
+  "pilotage": {
+   "tous": [
+    "codes-visuels"
+   ],
+   "opc": [
+    "opc-reporting-moa",
+    "opc-suivi-hebdo"
+   ]
+  },
+  "documents": {
+   "tous": [
+    "humanizer",
+    "zero-trace-ia",
+    "finition-supports"
+   ],
+   "opc": [
+    "opc-protocole-arrivee",
+    "opc-appros-ged",
+    "opc-visa"
+   ]
+  }
+ },
+ "routage": [
+  {
+   "q": "analyse le DCE, appel d'offres, dossier de consultation, qu'est-ce qu'on nous demande",
+   "agents": [
+    "AG-31"
+   ]
+  },
+  {
+   "q": "analyse ce contrat, clauses à risque",
+   "agents": [
+    "AG-32"
+   ]
+  },
+  {
+   "q": "on y va ou pas, go no go",
+   "agents": [
+    "AG-33"
+   ]
+  },
+  {
+   "q": "chiffre ce projet, étude de prix",
+   "agents": [
+    "AG-34"
+   ]
+  },
+  {
+   "q": "rédige le mémoire technique, note méthodologique",
+   "agents": [
+    "AG-35"
+   ]
+  },
+  {
+   "q": "vérifie l'offre avant dépôt, tout est prêt pour déposer",
+   "agents": [
+    "AG-36"
+   ]
+  },
+  {
+   "q": "on a gagné l'affaire, passation",
+   "agents": [
+    "AG-37"
+   ]
+  },
+  {
+   "q": "approche prédictive, adaptative ou hybride, on démarre un projet, par où commencer",
+   "agents": [
+    "AG-01"
+   ]
+  },
+  {
+   "q": "question sur le projet en cours",
+   "agents": [
+    "AG-02"
+   ]
+  },
+  {
+   "q": "charte du projet, découpage en livrables",
+   "agents": [
+    "AG-03",
+    "AG-04"
+   ]
+  },
+  {
+   "q": "recueille les besoins, liste des exigences",
+   "agents": [
+    "AG-38"
+   ]
+  },
+  {
+   "q": "fais le planning, chemin critique",
+   "agents": [
+    "AG-39"
+   ]
+  },
+  {
+   "q": "audite ce planning, compare les deux plannings",
+   "agents": [
+    "AG-40"
+   ]
+  },
+  {
+   "q": "avancement de la semaine, planning à six semaines",
+   "agents": [
+    "AG-51"
+   ]
+  },
+  {
+   "q": "jalons contractuels, pénalités de retard",
+   "agents": [
+    "AG-52"
+   ]
+  },
+  {
+   "q": "risque sur la date de fin, suivi des jalons",
+   "agents": [
+    "AG-13",
+    "AG-20"
+   ]
+  },
+  {
+   "q": "convertis le mpp en excel, je n'ai pas MS Project",
+   "agents": [
+    "AG-41"
+   ]
+  },
+  {
+   "q": "migre vers P6, XER, Primavera",
+   "agents": [
+    "AG-42"
+   ]
+  },
+  {
+   "q": "fais le budget, marge du projet",
+   "agents": [
+    "AG-43"
+   ]
+  },
+  {
+   "q": "valeur acquise, écarts, risque de dépasser le budget",
+   "agents": [
+    "AG-15",
+    "AG-18",
+    "AG-19",
+    "AG-14"
+   ]
+  },
+  {
+   "q": "plan de charge, on manque de monde",
+   "agents": [
+    "AG-44"
+   ]
+  },
+  {
+   "q": "conflit dans l'équipe, charte d'équipe",
+   "agents": [
+    "AG-49"
+   ]
+  },
+  {
+   "q": "qui décide quoi, matrice des responsabilités",
+   "agents": [
+    "AG-25"
+   ]
+  },
+  {
+   "q": "consulte des fournisseurs, sous-traitance",
+   "agents": [
+    "AG-45"
+   ]
+  },
+  {
+   "q": "plan qualité, non-conformité",
+   "agents": [
+    "AG-46"
+   ]
+  },
+  {
+   "q": "travaux supplémentaires, hors périmètre",
+   "agents": [
+    "AG-47"
+   ]
+  },
+  {
+   "q": "procès-verbal, réserves, réception",
+   "agents": [
+    "AG-48"
+   ]
+  },
+  {
+   "q": "avenant, le client change",
+   "agents": [
+    "AG-53"
+   ]
+  },
+  {
+   "q": "nouveau fichier, où en sont les validations",
+   "agents": [
+    "AG-54"
+   ]
+  },
+  {
+   "q": "ordre du jour, compte rendu de réunion",
+   "agents": [
+    "AG-22",
+    "AG-21"
+   ]
+  },
+  {
+   "q": "qui doit faire quoi, actions en retard",
+   "agents": [
+    "AG-55"
+   ]
+  },
+  {
+   "q": "parties prenantes, engagement, plan de communication",
+   "agents": [
+    "AG-23",
+    "AG-24",
+    "AG-05"
+   ]
+  },
+  {
+   "q": "le client est mécontent, nos messages passent-ils",
+   "agents": [
+    "AG-50"
+   ]
+  },
+  {
+   "q": "trouver, enregistrer et traiter les risques",
+   "agents": [
+    "AG-10",
+    "AG-08",
+    "AG-11"
+   ]
+  },
+  {
+   "q": "probabilité de tenir la date, risques qui se dégradent",
+   "agents": [
+    "AG-12",
+    "AG-09"
+   ]
+  },
+  {
+   "q": "statut de la semaine, synthèse de direction",
+   "agents": [
+    "AG-16",
+    "AG-17"
+   ]
+  },
+  {
+   "q": "rapport mensuel, comité de pilotage",
+   "agents": [
+    "AG-56"
+   ]
+  },
+  {
+   "q": "version PDF d'un livrable",
+   "agents": [
+    "AG-07"
+   ]
+  },
+  {
+   "q": "clôturer le projet, fin de projet",
+   "agents": [
+    "AG-57"
+   ]
+  },
+  {
+   "q": "retour d'expérience",
+   "agents": [
+    "AG-06"
+   ]
+  },
+  {
+   "q": "vue multi-projets, priorités, projets qui se bloquent",
+   "agents": [
+    "AG-28",
+    "AG-29",
+    "AG-30"
+   ]
+  }
+ ],
+ "raccourcis": {
+  "tous": [
+   {
+    "label": "On a un appel d'offres",
+    "agents": [
+     "AG-31",
+     "AG-32",
+     "AG-33"
+    ]
+   },
+   {
+    "label": "On démarre un projet",
+    "agents": [
+     "AG-01",
+     "AG-03",
+     "AG-23"
+    ]
+   },
+   {
+    "label": "Faire le planning",
+    "agents": [
+     "AG-39",
+     "AG-40"
+    ]
+   },
+   {
+    "label": "Faire le budget",
+    "agents": [
+     "AG-43",
+     "AG-34"
+    ]
+   },
+   {
+    "label": "Compte rendu de réunion",
+    "agents": [
+     "AG-21",
+     "AG-55"
+    ]
+   },
+   {
+    "label": "Le client change sa demande",
+    "agents": [
+     "AG-53",
+     "AG-47"
+    ]
+   },
+   {
+    "label": "Un risque m'inquiète",
+    "agents": [
+     "AG-08",
+     "AG-10",
+     "AG-11"
+    ]
+   },
+   {
+    "label": "Rapport de la semaine",
+    "agents": [
+     "AG-16",
+     "AG-51"
+    ]
+   },
+   {
+    "label": "Clôturer le projet",
+    "agents": [
+     "AG-57",
+     "AG-48",
+     "AG-06"
+    ]
+   }
+  ],
+  "opc": [
+   {
+    "label": "Analyser le marché",
+    "agents": [
+     "AG-32"
+    ]
+   },
+   {
+    "label": "Registre des jalons",
+    "agents": [
+     "AG-52"
+    ]
+   },
+   {
+    "label": "Auditer un planning",
+    "agents": [
+     "AG-40"
+    ]
+   },
+   {
+    "label": "Dépouiller les comptes rendus",
+    "agents": [
+     "AG-55"
+    ]
+   },
+   {
+    "label": "Avancement et six semaines",
+    "agents": [
+     "AG-51"
+    ]
+   },
+   {
+    "label": "Réserves et OPR",
+    "agents": [
+     "AG-48"
+    ]
+   },
+   {
+    "label": "Travaux modificatifs",
+    "agents": [
+     "AG-53"
+    ]
+   },
+   {
+    "label": "Rapport mensuel, note d'alerte",
+    "agents": [
+     "AG-56"
+    ]
+   },
+   {
+    "label": "Nouveau fichier reçu",
+    "agents": [
+     "AG-54"
+    ]
+   }
+  ]
+ },
+ "relais": {
+  "E1": [
+   "AG-54 reçoit le dossier de consultation et le route vers AG-31.",
+   "AG-31 remet la synthèse et la matrice des exigences ; les pièces contractuelles partent à AG-32.",
+   "AG-33 note l'affaire avec la synthèse et les clauses à risque. Le dirigeant décide.",
+   "Go : AG-34 chiffre depuis la matrice des exigences ; AG-35 répond aux critères de choix, avec un planning prévisionnel d'offre fait par AG-39.",
+   "AG-36 pointe chaque pièce contre la liste à remettre. Un écart éliminatoire bloque le dépôt. Le dirigeant dépose.",
+   "No-go : la décision motivée rejoint l'historique des affaires."
+  ],
+  "E2": [
+   "AG-37 trace chaque engagement de l'offre, signale les écarts entre offre et contrat signé et transfère les risques à AG-08.",
+   "AG-01 propose l'approche ; le dirigeant valide.",
+   "AG-03 finalise la charte depuis le projet de charte d'AG-37 ; le dirigeant et le client la signent.",
+   "AG-23 ouvre le registre avec les interlocuteurs de l'offre.",
+   "AG-22 prépare la réunion de passation ; la fiche projet passe au statut « contrat signé »."
+  ],
+  "E3": [
+   "AG-38 part de la matrice d'AG-31 et du contrat ; le client valide la liste.",
+   "AG-04 découpe le périmètre validé.",
+   "AG-39 planifie depuis le découpage ; les jalons viennent du référentiel d'AG-32 et AG-52 ouvre leur registre.",
+   "AG-44 charge le planning ; AG-45 cale les commandes sur les dates de besoin.",
+   "AG-43 passe de l'étude de prix d'AG-34 au budget de réalisation, avec des réserves tirées du registre des risques.",
+   "AG-10 alimente AG-08 ; AG-11 traite chaque risque ; AG-12 mesure la probabilité de tenir la date.",
+   "AG-24 et AG-05 partent du registre des parties prenantes ; AG-25 fixe un décideur par décision.",
+   "Le dirigeant valide planning et budget : ils deviennent les références de mesure."
+  ],
+  "E4": [
+   "AG-54 reçoit chaque document et le route vers l'agent compétent.",
+   "AG-22 part des actions ouvertes d'AG-55 ; AG-21 rédige ; AG-55 extrait actions et décisions.",
+   "AG-46 place les points d'arrêt dans le planning ; une non-conformité qui touche le périmètre part à AG-47.",
+   "AG-45 suit les commandes contre les dates de besoin ; AG-49 traite rôles, points d'équipe et tensions."
+  ],
+  "E5": [
+   "Chaque semaine, AG-51 consolide l'avancement et le transmet à AG-40 et à AG-52, qui chiffre écarts et pénalités.",
+   "AG-13 et AG-20 travaillent sur la même date de situation.",
+   "AG-43 suit réel, engagé et coût final chaque mois ; AG-15, AG-18, AG-19 et AG-14 l'éclairent.",
+   "AG-47 détecte un travail non prévu ; AG-53 instruit et chiffre avec AG-34 ; après décision écrite, AG-39 et AG-43 mettent à jour les références.",
+   "AG-09 et AG-50 signalent les dérives hors chiffres.",
+   "AG-16 et AG-17 restituent chaque semaine ; AG-56 produit le mensuel, le comité et la note d'alerte dès qu'une alerte bloquante apparaît."
+  ],
+  "E6": [
+   "AG-48 prépare la réception depuis les critères d'acceptation d'AG-38. Le client signe ; les réserves sont suivies jusqu'à leur levée.",
+   "AG-57 vérifie la levée, solde fournisseurs et facture finale avec AG-45 et AG-43, archive avec AG-54 et programme les garanties.",
+   "AG-06 anime le retour d'expérience ; AG-33 et AG-34 le reprennent pour les offres suivantes."
+  ]
+ },
+ "liens": [
+  [
+   "AG-54",
+   "AG-31"
+  ],
+  [
+   "AG-31",
+   "AG-32"
+  ],
+  [
+   "AG-31",
+   "AG-33"
+  ],
+  [
+   "AG-32",
+   "AG-33"
+  ],
+  [
+   "AG-33",
+   "AG-34"
+  ],
+  [
+   "AG-33",
+   "AG-35"
+  ],
+  [
+   "AG-39",
+   "AG-35"
+  ],
+  [
+   "AG-34",
+   "AG-36"
+  ],
+  [
+   "AG-35",
+   "AG-36"
+  ],
+  [
+   "AG-37",
+   "AG-08"
+  ],
+  [
+   "AG-01",
+   "AG-03"
+  ],
+  [
+   "AG-37",
+   "AG-03"
+  ],
+  [
+   "AG-31",
+   "AG-38"
+  ],
+  [
+   "AG-38",
+   "AG-04"
+  ],
+  [
+   "AG-04",
+   "AG-39"
+  ],
+  [
+   "AG-32",
+   "AG-39"
+  ],
+  [
+   "AG-39",
+   "AG-52"
+  ],
+  [
+   "AG-39",
+   "AG-44"
+  ],
+  [
+   "AG-39",
+   "AG-45"
+  ],
+  [
+   "AG-34",
+   "AG-43"
+  ],
+  [
+   "AG-08",
+   "AG-43"
+  ],
+  [
+   "AG-10",
+   "AG-08"
+  ],
+  [
+   "AG-08",
+   "AG-11"
+  ],
+  [
+   "AG-08",
+   "AG-12"
+  ],
+  [
+   "AG-23",
+   "AG-24"
+  ],
+  [
+   "AG-23",
+   "AG-05"
+  ],
+  [
+   "AG-55",
+   "AG-22"
+  ],
+  [
+   "AG-22",
+   "AG-21"
+  ],
+  [
+   "AG-21",
+   "AG-55"
+  ],
+  [
+   "AG-46",
+   "AG-47"
+  ],
+  [
+   "AG-51",
+   "AG-40"
+  ],
+  [
+   "AG-51",
+   "AG-52"
+  ],
+  [
+   "AG-15",
+   "AG-43"
+  ],
+  [
+   "AG-18",
+   "AG-43"
+  ],
+  [
+   "AG-19",
+   "AG-43"
+  ],
+  [
+   "AG-14",
+   "AG-43"
+  ],
+  [
+   "AG-47",
+   "AG-53"
+  ],
+  [
+   "AG-53",
+   "AG-34"
+  ],
+  [
+   "AG-53",
+   "AG-39"
+  ],
+  [
+   "AG-53",
+   "AG-43"
+  ],
+  [
+   "AG-38",
+   "AG-48"
+  ],
+  [
+   "AG-48",
+   "AG-57"
+  ],
+  [
+   "AG-57",
+   "AG-06"
+  ],
+  [
+   "AG-06",
+   "AG-33"
+  ],
+  [
+   "AG-06",
+   "AG-34"
+  ]
+ ]
+}
