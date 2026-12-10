@@ -7,7 +7,7 @@
 Demande d'Abdallah : un dépôt de documents par agent, des livrables au bon format, un résumé PowerPoint clair.
 
 ### Ce qui a été fait
-- Branche `feat/equipe-agents`, commit `b360bfc` (non poussé). Laissés hors commit : `.claude/settings.local.json`, `.claude/worktrees/`, `.superpowers/`.
+- Branche `feat/equipe-agents`, commit `b360bfc`, poussée sur GitHub. PR ouverte vers `main` : https://github.com/Abema-agency/abema-pm/pull/1 (non fusionnée). Laissés hors commit : `.claude/settings.local.json`, `.claude/worktrees/`, `.superpowers/`.
 - Page `/dashboard/equipe` : recherche « Que voulez-vous faire ? », raccourcis, 9 pôles, 57 agents. Entrée « Équipe d'agents » dans le menu.
 - Page `/dashboard/equipe/[agentId]` : dépôt de documents propre à l'agent (PDF, Word, Excel, CSV, texte, image, 10 Mo par fichier, 8 par mission), demande, lancement, suivi en direct, résultat, téléchargements, bouton « Valider », historique.
 - Page `/dashboard/equipe/missions` : à valider, validé, à relancer.
